@@ -17,14 +17,14 @@ For a production build, run `npm run build` and then `npm start`. Use a persiste
 
 ## Run tests
 
-After `npm ci`, run `npm test` for the Node suite. Install headless Chromium once to run the Playwright tests.
+After `npm ci`, run `npm test` for the Node suite. The Playwright suite exercises the production build on desktop Chromium, Firefox, and WebKit, plus an emulated iPhone in WebKit.
 
 ```powershell
-npx playwright install chromium --only-shell
+npx playwright install --only-shell chromium firefox webkit
 npm run test:e2e
 ```
 
-Playwright builds the frontend and starts the app on `127.0.0.1:4174` with an in-memory SQLite database. Failed runs keep traces in `test-results/`.
+Playwright builds the frontend and starts the app on `127.0.0.1:4174` with an in-memory SQLite database. On Linux, add `--with-deps` to the browser install command to install system dependencies. Failed runs keep traces in `test-results/`.
 
 ## Deploy to Vercel
 

@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import { once } from 'node:events'
 import test from 'node:test'
 import { DatabaseSync } from 'node:sqlite'
+import { createClient } from '@libsql/client'
 import { searchFaculty } from '../src/search.js'
 import { faculty } from '../shared/directory.js'
 import { initializeReviews, makeReviewStore } from './review-store.js'
@@ -43,6 +44,40 @@ test('legacy ratings migrate once, leaving retired PDFs out of new scores', asyn
   assert.equal((await store.score('p')).count,0)
 })
 
+test('the HTTP API migrates legacy campus ratings and aggregates new reviews with libSQL', async t => {
+  const database = createClient({ url: 'file::memory:' })
+  t.after(() => database.close())
+  await database.executeMultiple(`
+    CREATE TABLE reviews(id, faculty_id, visitor_id, teaching, grading, materials, course, comment, published_at, extra_ratings);
+    INSERT INTO reviews VALUES(1,'ayan-seal','legacy',5,3,1,'CS101','Legacy review','2026-01-01','{"labs":4}');
+  `)
+  const query = async (sql, args = []) => (await database.execute({ sql, args })).rows
+  await initializeReviews(query, sql => database.executeMultiple(sql))
+  const api = await startReviewApi(t, makeReviewStore(query))
+  const profileUrl = `${api}/faculty/ayan-seal`
+
+  const profileResponse = await fetch(profileUrl)
+  assert.equal(profileResponse.status, 200)
+  const profile = await profileResponse.json()
+  assert.equal(profile.score.average, 4)
+  assert.equal(profile.score.metrics.labs.average, 4)
+  assert.equal(profile.reviews[0].comment, 'Legacy review')
+  assert.equal(profile.reviews[0].course, 'CS101')
+
+  const posted = await fetch(`${profileUrl}/review`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ grading: 2 }),
+  })
+  assert.equal(posted.status, 200)
+  assert.equal((await posted.json()).score.average, 3)
+
+  const communityResponse = await fetch(`${api}/community`)
+  assert.equal(communityResponse.status, 200)
+  const community = await communityResponse.json()
+  assert.deepEqual(community.stats['ayan-seal'], { average: 3, count: 2 })
+})
+
 test('independent field updates, equal reviewer weights, text-only comments and deletion', async t => {
   const {store} = await setup(t)
   await store.save('p','a',{teaching:3,teachingNote:'helpful'})
@@ -81,6 +116,29 @@ test('field-specific pagination and request validation',async t => {
   for (const data of [{labs:6},{labs:1.2},{labsNote:'missing rating'},{comment:'x'.repeat(601)}]) {
     assert.equal((await fetch(base+'review',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)})).status,400)
   }
+})
+
+test('malformed payloads and invalid page cursors return JSON errors without saving a review', async t => {
+  const { store } = await setup(t)
+  const api = await startReviewApi(t, store)
+  const profileUrl = `${api}/faculty/atul-gupta`
+  const malformed = await fetch(`${profileUrl}/review`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: '{"teaching":4',
+  })
+  assert.equal(malformed.status, 400)
+  assert.equal((await malformed.json()).error, 'The review could not be read. Check its length and try again.')
+
+  for (const query of ['before=0', 'before=-1', 'before=9007199254740992', 'before=1&before=2']) {
+    const invalid = await fetch(`${profileUrl}/reviews?${query}`)
+    assert.equal(invalid.status, 400, query)
+    assert.equal((await invalid.json()).error, 'The review page could not be found.', query)
+  }
+
+  const profile = await (await fetch(profileUrl)).json()
+  assert.equal(profile.score.count, 0)
+  assert.deepEqual(profile.reviews, [])
 })
 
 test('review authors can edit and delete their own public review', async t => {
