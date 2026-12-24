@@ -1,0 +1,864 @@
+{
+  "source": "http://faculty.iiitdmj.ac.in/",
+  "departments": [
+    {
+      "id": "cse",
+      "name": "Computer Science & Engineering"
+    },
+    {
+      "id": "design",
+      "name": "Design"
+    },
+    {
+      "id": "ece",
+      "name": "Electronics & Communication Engineering"
+    },
+    {
+      "id": "me",
+      "name": "Mechanical Engineering"
+    },
+    {
+      "id": "sciences",
+      "name": "Natural Sciences"
+    },
+    {
+      "id": "arts",
+      "name": "Liberal Arts"
+    }
+  ],
+  "faculty": [
+    {
+      "id": "akshay-pandey",
+      "name": "Akshay Pandey",
+      "department": "Computer Science & Engineering",
+      "departments": [
+        "cse"
+      ],
+      "title": "Assistant Professor",
+      "interests": "WebGIS, Deep Learning, Agriculture, Unmanned Aerial Systems Engineering, Remote Sensing",
+      "profileUrl": "http://faculty.iiitdmj.ac.in/faculty/drakshay",
+      "imageSource": "http://faculty.iiitdmj.ac.in/proPic/Akshay Pandey.JPG",
+      "image": "/faculty/akshay-pandey.webp"
+    },
+    {
+      "id": "amaresh-chandra-mishra",
+      "name": "Amaresh Chandra Mishra",
+      "department": "Physics",
+      "departments": [
+        "sciences"
+      ],
+      "title": "Assistant Professor",
+      "interests": "Magnetic thin films, Magnetoimpedance",
+      "profileUrl": "http://faculty.iiitdmj.ac.in/faculty/amresh",
+      "imageSource": "http://faculty.iiitdmj.ac.in/proPic/ACM.jpg",
+      "image": "/faculty/amaresh-chandra-mishra.webp"
+    },
+    {
+      "id": "amarnath-m",
+      "name": "Amarnath M.",
+      "department": "Mechanical Engineering",
+      "departments": [
+        "me"
+      ],
+      "title": "Assistant Professor",
+      "interests": "Condition Monitoring Fault Detection",
+      "profileUrl": "http://faculty.iiitdmj.ac.in/faculty/amarnath",
+      "imageSource": "http://faculty.iiitdmj.ac.in/proPic/1487049957.jpg",
+      "image": "/faculty/amarnath-m.webp"
+    },
+    {
+      "id": "amit-vishwakarma",
+      "name": "Amit Vishwakarma",
+      "department": "Electronics & Communications Engineering",
+      "departments": [
+        "ece"
+      ],
+      "title": "Assistant Professor",
+      "interests": "Signal Processing & Image Processing, ML",
+      "profileUrl": "http://faculty.iiitdmj.ac.in/faculty/amitv",
+      "imageSource": "http://faculty.iiitdmj.ac.in/proPic/1595169249.jpg",
+      "image": "/faculty/amit-vishwakarma.webp"
+    },
+    {
+      "id": "amrita-bhattacharjee",
+      "name": "Amrita Bhattacharjee",
+      "department": "Design Discipline",
+      "departments": [
+        "design"
+      ],
+      "title": "Assistant Professor",
+      "interests": "Lighting Design, Visual Perception, Design Thinking",
+      "profileUrl": "http://faculty.iiitdmj.ac.in/faculty/amrita",
+      "imageSource": "http://faculty.iiitdmj.ac.in/proPic/amrita.jpg",
+      "image": "/faculty/amrita-bhattacharjee.webp"
+    },
+    {
+      "id": "anil-kumar",
+      "name": "Anil Kumar",
+      "department": "Electronics & Communications Engineering",
+      "departments": [
+        "ece"
+      ],
+      "title": "Associate Professor",
+      "interests": "Multirate Signal Processing",
+      "profileUrl": "http://faculty.iiitdmj.ac.in/faculty/anilk",
+      "imageSource": "http://faculty.iiitdmj.ac.in/proPic/1504001250.jpg",
+      "image": "/faculty/anil-kumar.webp"
+    },
+    {
+      "id": "aparajita-ojha",
+      "name": "Aparajita Ojha",
+      "department": "Computer Science & Engineering",
+      "departments": [
+        "cse"
+      ],
+      "title": "Professor",
+      "interests": "Machine /Deep Learning, Computer Vision",
+      "profileUrl": "http://faculty.iiitdmj.ac.in/faculty/aojha",
+      "imageSource": "http://faculty.iiitdmj.ac.in/proPic/1486987173.jpg",
+      "image": "/faculty/aparajita-ojha.webp"
+    },
+    {
+      "id": "ashish-singh-parihar",
+      "name": "Ashish Singh Parihar",
+      "department": "Computer Science & Engineering",
+      "departments": [
+        "cse"
+      ],
+      "title": "Assistant Professor",
+      "interests": "Theoretical Computer Science, Distributed Systems, Wireless Networks, Big DATA",
+      "profileUrl": "https://sites.google.com/view/ashish-singh-parihar",
+      "imageSource": "http://faculty.iiitdmj.ac.in/proPic/1782578791.jpg",
+      "image": "/faculty/ashish-singh-parihar.webp"
+    },
+    {
+      "id": "asish-k-kundu",
+      "name": "Asish K. Kundu",
+      "department": "Physics",
+      "departments": [
+        "sciences"
+      ],
+      "title": "Associate Professor",
+      "interests": "Magnetic & Multiferroic Materials",
+      "profileUrl": "http://faculty.iiitdmj.ac.in/faculty/asish.kundu",
+      "imageSource": "http://faculty.iiitdmj.ac.in/proPic/1502090712.jpg",
+      "image": "/faculty/asish-k-kundu.webp"
+    },
+    {
+      "id": "atul-gupta",
+      "name": "Atul Gupta",
+      "department": "Computer Science & Engineering",
+      "departments": [
+        "cse"
+      ],
+      "title": "Professor",
+      "interests": "Software Engineering, Machine learning,",
+      "profileUrl": "http://faculty.iiitdmj.ac.in/faculty/atul",
+      "imageSource": "http://faculty.iiitdmj.ac.in/proPic/1486987342.jpg",
+      "image": "/faculty/atul-gupta.webp"
+    },
+    {
+      "id": "avinash-ravi-raja",
+      "name": "Avinash Ravi Raja",
+      "department": "Mechanical Engineering",
+      "departments": [
+        "me"
+      ],
+      "title": "Assistant Professor",
+      "interests": "Friction stir welding, Barkhausen Noise Analysis, Materials characterization, Metal matrix Composite, Welding Technology",
+      "profileUrl": "http://faculty.iiitdmj.ac.in/faculty/avinash.raviraja",
+      "imageSource": "http://faculty.iiitdmj.ac.in/proPic/ARR.jpg",
+      "image": "/faculty/avinash-ravi-raja.webp"
+    },
+    {
+      "id": "ayan-seal",
+      "name": "Ayan Seal",
+      "department": "Computer Science & Engineering",
+      "departments": [
+        "cse"
+      ],
+      "title": "Assistant Professor",
+      "interests": "(On Lien)",
+      "profileUrl": "http://faculty.iiitdmj.ac.in/faculty/ayan",
+      "imageSource": "http://faculty.iiitdmj.ac.in/proPic/1487051324.jpg",
+      "image": "/faculty/ayan-seal.webp"
+    },
+    {
+      "id": "bhartendu-k-singh",
+      "name": "Bhartendu K. Singh",
+      "department": "Natural Sciences Discipline",
+      "departments": [
+        "sciences"
+      ],
+      "title": "Professor & Director",
+      "interests": "Physics of Particles and Nuclei",
+      "profileUrl": "https://www.bhu.ac.in/Site/FacultyProfile/1_158?FA000097",
+      "imageSource": "http://faculty.iiitdmj.ac.in/proPic/Prof. Bhartendu K Singh.jpg",
+      "image": "/faculty/bhartendu-k-singh.webp"
+    },
+    {
+      "id": "bhupendra-gupta",
+      "name": "Bhupendra Gupta",
+      "department": "Mathematics",
+      "departments": [
+        "sciences"
+      ],
+      "title": "Assistant Professor",
+      "interests": "Random Network, Computer Vision",
+      "profileUrl": "http://faculty.iiitdmj.ac.in/faculty/bhupen",
+      "imageSource": "http://faculty.iiitdmj.ac.in/proPic/bhupen.jpeg",
+      "image": "/faculty/bhupendra-gupta.webp"
+    },
+    {
+      "id": "deepmala",
+      "name": "Deepmala",
+      "department": "Mathematics",
+      "departments": [
+        "sciences"
+      ],
+      "title": "Assistant Professor",
+      "interests": "Optimization Theory and Applications",
+      "profileUrl": "http://faculty.iiitdmj.ac.in/faculty/deepmala",
+      "imageSource": "http://faculty.iiitdmj.ac.in/proPic/1487051489.jpg",
+      "image": "/faculty/deepmala.webp"
+    },
+    {
+      "id": "dinesh-kumar-v",
+      "name": "Dinesh Kumar V",
+      "department": "Electronics & Communications Engineering",
+      "departments": [
+        "ece"
+      ],
+      "title": "Professor",
+      "interests": "Electromagnetics, Antennas, Optical Comm",
+      "profileUrl": "http://faculty.iiitdmj.ac.in/faculty/dineshk",
+      "imageSource": "http://faculty.iiitdmj.ac.in/proPic/1486987580.jpg",
+      "image": "/faculty/dinesh-kumar-v.webp"
+    },
+    {
+      "id": "dip-prakash-samajdar",
+      "name": "Dip Prakash Samajdar",
+      "department": "Electronics & Communications Engineering",
+      "departments": [
+        "ece"
+      ],
+      "title": "Assistant Professor",
+      "interests": "VLSI and Optoelectronics",
+      "profileUrl": "http://faculty.iiitdmj.ac.in/faculty/dip.samajdar",
+      "imageSource": "http://faculty.iiitdmj.ac.in/proPic/Dr. Dip Prakash Samajdar.jpg",
+      "image": "/faculty/dip-prakash-samajdar.webp"
+    },
+    {
+      "id": "durgesh-singh",
+      "name": "Durgesh Singh",
+      "department": "Computer Science & Engineering",
+      "departments": [
+        "cse"
+      ],
+      "title": "Assistant Professor",
+      "interests": "Image Processing, Digital Watermarking, and Machine Learning",
+      "profileUrl": "http://faculty.iiitdmj.ac.in/faculty/durgesh",
+      "imageSource": "http://faculty.iiitdmj.ac.in/proPic/1766583590.jpg",
+      "image": "/faculty/durgesh-singh.webp"
+    },
+    {
+      "id": "gowthaman-s",
+      "name": "Gowthaman S",
+      "department": "Mechanical Engineering",
+      "departments": [
+        "me"
+      ],
+      "title": "Assistant Professor",
+      "interests": "Machining, Surface Engineering, Tribology, Corrosion",
+      "profileUrl": "http://faculty.iiitdmj.ac.in/faculty/gowtham",
+      "imageSource": "http://faculty.iiitdmj.ac.in/proPic/Gowthaman S.jpg",
+      "image": "/faculty/gowthaman-s.webp"
+    },
+    {
+      "id": "h-chelladurai",
+      "name": "H. Chelladurai",
+      "department": "Mechanical Engineering",
+      "departments": [
+        "me"
+      ],
+      "title": "Assistant Professor",
+      "interests": "Condition Monitoring, Virtual Instrumentation and Artificial Neural Networks",
+      "profileUrl": "http://faculty.iiitdmj.ac.in/faculty/chella",
+      "imageSource": "http://faculty.iiitdmj.ac.in/proPic/1487050004.jpg",
+      "image": "/faculty/h-chelladurai.webp"
+    },
+    {
+      "id": "himansu-sekhar-nanda",
+      "name": "Himansu Sekhar Nanda",
+      "department": "Mechanical Engineering",
+      "departments": [
+        "me"
+      ],
+      "title": "Assistant Professor Grade 1",
+      "interests": "Biomaterials and Biomanufacturing",
+      "profileUrl": "http://faculty.iiitdmj.ac.in/faculty/himansu",
+      "imageSource": "http://faculty.iiitdmj.ac.in/proPic/1713162593.jpg",
+      "image": "/faculty/himansu-sekhar-nanda.webp"
+    },
+    {
+      "id": "j-al-muzzamil-fareen",
+      "name": "J. Al Muzzamil Fareen",
+      "department": "Liberal Arts - English",
+      "departments": [
+        "arts"
+      ],
+      "title": "Assistant Professor",
+      "interests": "Applied Linguistics, ESP, Needs Analysis, Language, Literature & Communication",
+      "profileUrl": "http://faculty.iiitdmj.ac.in/faculty/jamfareen",
+      "imageSource": "http://faculty.iiitdmj.ac.in/proPic/jamfarheen.jpg",
+      "image": "/faculty/j-al-muzzamil-fareen.webp"
+    },
+    {
+      "id": "jitendar-kumar-tiwari",
+      "name": "Jitendar Kumar Tiwari",
+      "department": "Mechanical Engineering",
+      "departments": [
+        "me"
+      ],
+      "title": "DST Inspire Faculty",
+      "interests": "Structure property correlation of additively manufactured alloys and composites",
+      "profileUrl": "http://faculty.iiitdmj.ac.in/faculty/jtiwari",
+      "imageSource": "http://faculty.iiitdmj.ac.in/proPic/JK.jpg",
+      "image": "/faculty/jitendar-kumar-tiwari.webp"
+    },
+    {
+      "id": "koushik-dutta",
+      "name": "Koushik Dutta",
+      "department": "Electronics & Communications Engineering",
+      "departments": [
+        "ece"
+      ],
+      "title": "Assistant Professor",
+      "interests": "Memristor Device & Circuits, Gas Sensors",
+      "profileUrl": "http://faculty.iiitdmj.ac.in/faculty/koushikdutta",
+      "imageSource": "http://faculty.iiitdmj.ac.in/proPic/Koushik Dutta.jpg",
+      "image": "/faculty/koushik-dutta.webp"
+    },
+    {
+      "id": "lokendra-kumar-balyan",
+      "name": "Lokendra Kumar Balyan",
+      "department": "Mathematics",
+      "departments": [
+        "sciences"
+      ],
+      "title": "Assistant Professor",
+      "interests": "Computational Methods for PDEs, Numerical Analysis, Spectral Methods",
+      "profileUrl": "http://faculty.iiitdmj.ac.in/faculty/balyan",
+      "imageSource": "http://faculty.iiitdmj.ac.in/proPic/1487050047.jpg",
+      "image": "/faculty/lokendra-kumar-balyan.webp"
+    },
+    {
+      "id": "m-zahid-ansari",
+      "name": "M. Zahid Ansari",
+      "department": "Mechanical Engineering",
+      "departments": [
+        "me"
+      ],
+      "title": "Associate Professor",
+      "interests": "MEMS, Smart Materials, Composites",
+      "profileUrl": "https://scholar.google.co.in/citations?hl=en&user=dyvQjHEAAAAJ",
+      "imageSource": "http://faculty.iiitdmj.ac.in/proPic/MZ Ansari IIITDMJ.jpg",
+      "image": "/faculty/m-zahid-ansari.webp"
+    },
+    {
+      "id": "mamta-anand",
+      "name": "Mamta Anand",
+      "department": "English Language and Literature",
+      "departments": [
+        "arts"
+      ],
+      "title": "Assistant Professor",
+      "interests": "",
+      "profileUrl": "http://faculty.iiitdmj.ac.in/faculty/manand",
+      "imageSource": "http://faculty.iiitdmj.ac.in/proPic/1487050151.jpg",
+      "image": "/faculty/mamta-anand.webp"
+    },
+    {
+      "id": "manish-kumar-bajpai",
+      "name": "Manish Kumar Bajpai",
+      "department": "Computer Science & Engineering",
+      "departments": [
+        "cse"
+      ],
+      "title": "Assistant Professor",
+      "interests": "(On Lien)",
+      "profileUrl": "http://faculty.iiitdmj.ac.in/faculty/mkbajpai",
+      "imageSource": "http://faculty.iiitdmj.ac.in/proPic/1487050543.jpg",
+      "image": "/faculty/manish-kumar-bajpai.webp"
+    },
+    {
+      "id": "manish-kumar-thakur",
+      "name": "Manish Kumar Thakur",
+      "department": "Mechanical Engineering",
+      "departments": [
+        "me"
+      ],
+      "title": "Assistant Professor",
+      "interests": "Rheology, Tribology, Sensors and Actuators, Intelligent materials, Thermofluids, Computational fluid dynamics",
+      "profileUrl": "http://faculty.iiitdmj.ac.in/faculty/manishthakur",
+      "imageSource": "http://faculty.iiitdmj.ac.in/proPic/MKT.jpg",
+      "image": "/faculty/manish-kumar-thakur.webp"
+    },
+    {
+      "id": "manoj-kumar-panda",
+      "name": "Manoj Kumar Panda",
+      "department": "Mathematics (NS)",
+      "departments": [
+        "sciences"
+      ],
+      "title": "Assistant Professor",
+      "interests": "APPLIED PDEs",
+      "profileUrl": "http://faculty.iiitdmj.ac.in/faculty/mkpanda",
+      "imageSource": "http://faculty.iiitdmj.ac.in/proPic/1514894509.jpg",
+      "image": "/faculty/manoj-kumar-panda.webp"
+    },
+    {
+      "id": "manu-srivastava",
+      "name": "Manu Srivastava",
+      "department": "Mechanical Engineering",
+      "departments": [
+        "me"
+      ],
+      "title": "Assistant Professor",
+      "interests": "Additive &Hybrid manufacturing, Robotics",
+      "profileUrl": "https://www.iiitdmj.ac.in/hamlab.iiitdmj.ac.in/",
+      "imageSource": "http://faculty.iiitdmj.ac.in/proPic/manu.jpg",
+      "image": "/faculty/manu-srivastava.webp"
+    },
+    {
+      "id": "matadeen-bansal",
+      "name": "Matadeen Bansal",
+      "department": "Electronics & Communications Engineering",
+      "departments": [
+        "ece"
+      ],
+      "title": "Assistant Professor",
+      "interests": "Wireless Communication",
+      "profileUrl": "http://faculty.iiitdmj.ac.in/faculty/mbansal",
+      "imageSource": "http://faculty.iiitdmj.ac.in/proPic/1534848210.jpg",
+      "image": "/faculty/matadeen-bansal.webp"
+    },
+    {
+      "id": "mukesh-kumar-roy",
+      "name": "Mukesh Kumar Roy",
+      "department": "Physics",
+      "departments": [
+        "sciences"
+      ],
+      "title": "Assistant Professor",
+      "interests": "Formation and characterization of magnetic nano particles",
+      "profileUrl": "http://faculty.iiitdmj.ac.in/faculty/mkroy",
+      "imageSource": "http://faculty.iiitdmj.ac.in/proPic/1487049858.jpg",
+      "image": "/faculty/mukesh-kumar-roy.webp"
+    },
+    {
+      "id": "neeraj-k-jaiswal",
+      "name": "Neeraj K. Jaiswal",
+      "department": "Physics",
+      "departments": [
+        "sciences"
+      ],
+      "title": "Assistant Professor",
+      "interests": "(On Lien)",
+      "profileUrl": "http://faculty.iiitdmj.ac.in/faculty/neeraj",
+      "imageSource": "http://faculty.iiitdmj.ac.in/proPic/1550592616.jpg",
+      "image": "/faculty/neeraj-k-jaiswal.webp"
+    },
+    {
+      "id": "nihar-kumar-mahato",
+      "name": "Nihar Kumar Mahato",
+      "department": "Mathematics",
+      "departments": [
+        "sciences"
+      ],
+      "title": "Assistant Professor",
+      "interests": "Applied Functional Analys & Optimization",
+      "profileUrl": "http://faculty.iiitdmj.ac.in/faculty/nihar",
+      "imageSource": "http://faculty.iiitdmj.ac.in/proPic/1502256871.jpg",
+      "image": "/faculty/nihar-kumar-mahato.webp"
+    },
+    {
+      "id": "nihar-ranjan-jena",
+      "name": "Nihar Ranjan Jena",
+      "department": "Physics",
+      "departments": [
+        "sciences"
+      ],
+      "title": "Assistant Professor",
+      "interests": "Computational Biophysics",
+      "profileUrl": "http://faculty.iiitdmj.ac.in/faculty/nrjena",
+      "imageSource": "http://faculty.iiitdmj.ac.in/proPic/1487050233.jpg",
+      "image": "/faculty/nihar-ranjan-jena.webp"
+    },
+    {
+      "id": "nitish-andola",
+      "name": "Nitish Andola",
+      "department": "Computer Science & Engineering",
+      "departments": [
+        "cse"
+      ],
+      "title": "Assistant Professor",
+      "interests": "Cryptography, Cyber Security, Blockchain",
+      "profileUrl": "http://faculty.iiitdmj.ac.in/faculty/nitish.andola",
+      "imageSource": "http://faculty.iiitdmj.ac.in/proPic/Nitish pic.jpg",
+      "image": "/faculty/nitish-andola.webp"
+    },
+    {
+      "id": "ponappa-k",
+      "name": "Ponappa.K",
+      "department": "Mechanical Engineering",
+      "departments": [
+        "me"
+      ],
+      "title": "Assistant Professor",
+      "interests": "Composite Materials, Biomaterials, Machining, Additive Manufacturing",
+      "profileUrl": "http://faculty.iiitdmj.ac.in/faculty/kponappa",
+      "imageSource": "http://faculty.iiitdmj.ac.in/proPic/Ponappa,K.JPG",
+      "image": "/faculty/ponappa-k.webp"
+    },
+    {
+      "id": "prabin-kumar-padhy",
+      "name": "Prabin Kumar Padhy",
+      "department": "Electronics & Communications Engineering",
+      "departments": [
+        "ece"
+      ],
+      "title": "Professor",
+      "interests": "Automatic Controller Tuning, Identification and Control of Processes",
+      "profileUrl": "http://faculty.iiitdmj.ac.in/faculty/prabin16",
+      "imageSource": "http://faculty.iiitdmj.ac.in/proPic/1486987253.jpg",
+      "image": "/faculty/prabin-kumar-padhy.webp"
+    },
+    {
+      "id": "prabir-mukhopadhyay",
+      "name": "Prabir Mukhopadhyay",
+      "department": "Design Discipline",
+      "departments": [
+        "design"
+      ],
+      "title": "Associate Professor",
+      "interests": "Injury Prediction, Industrial Ergonomics, Occupational Ergonomics, Ergonomics in Improving Productivity",
+      "profileUrl": "http://faculty.iiitdmj.ac.in/faculty/prabir",
+      "imageSource": "http://faculty.iiitdmj.ac.in/proPic/dr.prabir.jpg",
+      "image": "/faculty/prabir-mukhopadhyay.webp"
+    },
+    {
+      "id": "prashant-k-jain",
+      "name": "Prashant K. Jain",
+      "department": "Mechanical Engineering",
+      "departments": [
+        "me"
+      ],
+      "title": "Professor",
+      "interests": "(on Deputation)",
+      "profileUrl": "http://faculty.iiitdmj.ac.in/faculty/pkjain",
+      "imageSource": "http://faculty.iiitdmj.ac.in/proPic/1498814917.JPG",
+      "image": "/faculty/prashant-k-jain.webp"
+    },
+    {
+      "id": "pritee-khanna",
+      "name": "Pritee Khanna",
+      "department": "Computer Science & Engineering",
+      "departments": [
+        "cse"
+      ],
+      "title": "Professor",
+      "interests": "Biometrics, Image and Semantic Retrieval, Gesture Recognition etc.",
+      "profileUrl": "http://faculty.iiitdmj.ac.in/faculty/pkhanna",
+      "imageSource": "http://faculty.iiitdmj.ac.in/proPic/1486987196.jpg",
+      "image": "/faculty/pritee-khanna.webp"
+    },
+    {
+      "id": "puneet-tandon",
+      "name": "Puneet Tandon",
+      "department": "Mechanical Engineering & Design",
+      "departments": [
+        "design",
+        "me"
+      ],
+      "title": "Professor",
+      "interests": "Digital Design & Manufacturing",
+      "profileUrl": "http://faculty.iiitdmj.ac.in/faculty/ptandon",
+      "imageSource": "http://faculty.iiitdmj.ac.in/proPic/1784083741.jpeg",
+      "image": "/faculty/puneet-tandon.webp"
+    },
+    {
+      "id": "pushpa-raikwal",
+      "name": "Pushpa Raikwal",
+      "department": "Electronics & Communications Engineering",
+      "departments": [
+        "ece"
+      ],
+      "title": "Assistant Professor",
+      "interests": "Memory Design, VLSI System Design",
+      "profileUrl": "http://faculty.iiitdmj.ac.in/faculty/praikwal",
+      "imageSource": "http://faculty.iiitdmj.ac.in/proPic/Dr PRaikwal.jpg",
+      "image": "/faculty/pushpa-raikwal.webp"
+    },
+    {
+      "id": "rabindra-prasad",
+      "name": "Rabindra Prasad",
+      "department": "Mechanical Engineering",
+      "departments": [
+        "me"
+      ],
+      "title": "Assistant Professor",
+      "interests": "Friction Stir Welding/Processing, Discontinuously Reinforced Aluminum Composites, Nanophase Aluminum Alloys/Composites, Casting, Tribology",
+      "profileUrl": "http://faculty.iiitdmj.ac.in/faculty/rabindrap",
+      "imageSource": "http://faculty.iiitdmj.ac.in/proPic/RP.jpg",
+      "image": "/faculty/rabindra-prasad.webp"
+    },
+    {
+      "id": "ranjeet-kumar-ranjan",
+      "name": "Ranjeet Kumar Ranjan",
+      "department": "Computer Science & Engineering",
+      "departments": [
+        "cse"
+      ],
+      "title": "Assistant Professor",
+      "interests": "Data Warehousing, Applied Machine Learning and Deep Learning, Soft Computing.",
+      "profileUrl": "https://scholar.google.co.in/citations?user=Cd82pCYAAAAJ&hl=en",
+      "imageSource": "http://faculty.iiitdmj.ac.in/proPic/1767951145.JPG",
+      "image": "/faculty/ranjeet-kumar-ranjan.webp"
+    },
+    {
+      "id": "sachin-kumar",
+      "name": "Sachin Kumar",
+      "department": "Mechanical Engineering",
+      "departments": [
+        "me"
+      ],
+      "title": "Assistant Professor",
+      "interests": "Composites, Friction stir welding/Processing, Metal additive manufacturing, Microstructure modification, Forming, Smart manufacturing",
+      "profileUrl": "http://faculty.iiitdmj.ac.in/faculty/sachink",
+      "imageSource": "http://faculty.iiitdmj.ac.in/proPic/1766752277.jpg",
+      "image": "/faculty/sachin-kumar.webp"
+    },
+    {
+      "id": "sachin-kumar-jain",
+      "name": "Sachin Kumar Jain",
+      "department": "Electronics & Communications Engineering",
+      "departments": [
+        "ece"
+      ],
+      "title": "Assistant Professor",
+      "interests": "Power & Control",
+      "profileUrl": "http://faculty.iiitdmj.ac.in/faculty/skjain",
+      "imageSource": "http://faculty.iiitdmj.ac.in/proPic/1501666699.jpg",
+      "image": "/faculty/sachin-kumar-jain.webp"
+    },
+    {
+      "id": "dr-sangeeta-pandit",
+      "name": "Dr Sangeeta Pandit",
+      "department": "Design Programme",
+      "departments": [
+        "design"
+      ],
+      "title": "Assistant Professor",
+      "interests": "Human Factors and Ergonomics in Design",
+      "profileUrl": "http://faculty.iiitdmj.ac.in/faculty/s.pandit",
+      "imageSource": "http://faculty.iiitdmj.ac.in/proPic/1487051082.jpg",
+      "image": "/faculty/dr-sangeeta-pandit.webp"
+    },
+    {
+      "id": "sanjeev-narayan-sharma",
+      "name": "Sanjeev Narayan Sharma",
+      "department": "Electronics & Communication Engineering",
+      "departments": [
+        "ece"
+      ],
+      "title": "Professor",
+      "interests": "Signal Processing, Computational Genomics & Proteomics",
+      "profileUrl": "http://faculty.iiitdmj.ac.in/faculty/snsharma",
+      "imageSource": "http://faculty.iiitdmj.ac.in/proPic/ss.jpeg",
+      "image": "/faculty/sanjeev-narayan-sharma.webp"
+    },
+    {
+      "id": "satish-kumar-tiwari",
+      "name": "Satish Kumar Tiwari",
+      "department": "Electronics & Communication Engineering",
+      "departments": [
+        "ece"
+      ],
+      "title": "Assistant Professor",
+      "interests": "6G, Nano Communication, Statistical SP",
+      "profileUrl": "http://faculty.iiitdmj.ac.in/faculty/sktiwari",
+      "imageSource": "http://faculty.iiitdmj.ac.in/proPic/1761554508.jpg",
+      "image": "/faculty/satish-kumar-tiwari.webp"
+    },
+    {
+      "id": "shivansh-mishra",
+      "name": "Shivansh Mishra",
+      "department": "Computer Science & Engineering",
+      "departments": [
+        "cse"
+      ],
+      "title": "Assistant Professor",
+      "interests": "Social Network Analysis, Link Prediction, Community Detection, Influence Maximization",
+      "profileUrl": "http://faculty.iiitdmj.ac.in/faculty/shivansh",
+      "imageSource": "http://faculty.iiitdmj.ac.in/proPic/Shivansh Mishra.png",
+      "image": "/faculty/shivansh-mishra.webp"
+    },
+    {
+      "id": "shivdayal-patel",
+      "name": "Shivdayal Patel",
+      "department": "Mechanical Engineering",
+      "departments": [
+        "me"
+      ],
+      "title": "Assistant Professor",
+      "interests": "Impacts, Probabilistic Design, Composite",
+      "profileUrl": "http://faculty.iiitdmj.ac.in/faculty/Shivdayal",
+      "imageSource": "http://faculty.iiitdmj.ac.in/proPic/1498823827.jpg",
+      "image": "/faculty/shivdayal-patel.webp"
+    },
+    {
+      "id": "sraban-kumar-mohanty",
+      "name": "Sraban Kumar Mohanty",
+      "department": "Computer Science & Engineering",
+      "departments": [
+        "cse"
+      ],
+      "title": "Assistant Professor",
+      "interests": "(On Lien)",
+      "profileUrl": "http://faculty.iiitdmj.ac.in/faculty/sraban",
+      "imageSource": "http://faculty.iiitdmj.ac.in/proPic/1489052043.jpg",
+      "image": "/faculty/sraban-kumar-mohanty.webp"
+    },
+    {
+      "id": "subir-lamba",
+      "name": "Subir Lamba",
+      "department": "Mathematics",
+      "departments": [
+        "sciences"
+      ],
+      "title": "Assistant Professor",
+      "interests": "Parallel Computing, Computational Fluid Dynamics, Hyperbolic IBVP, Spectral Method",
+      "profileUrl": "http://faculty.iiitdmj.ac.in/faculty/subirs",
+      "imageSource": "http://faculty.iiitdmj.ac.in/proPic/1487049817.jpg",
+      "image": "/faculty/subir-lamba.webp"
+    },
+    {
+      "id": "sujoy-mukherjee",
+      "name": "Sujoy Mukherjee",
+      "department": "Mechanical Engineering",
+      "departments": [
+        "me"
+      ],
+      "title": "Assistant Professor",
+      "interests": "Smart Materials and Structures",
+      "profileUrl": "http://faculty.iiitdmj.ac.in/faculty/sujoy",
+      "imageSource": "http://faculty.iiitdmj.ac.in/proPic/1487050287.jpg",
+      "image": "/faculty/sujoy-mukherjee.webp"
+    },
+    {
+      "id": "dr-sunil-agrawal",
+      "name": "Dr. Sunil Agrawal",
+      "department": "Mechanical Engineering",
+      "departments": [
+        "me"
+      ],
+      "title": "Associate Professor",
+      "interests": "Industrial Engineering",
+      "profileUrl": "http://faculty.iiitdmj.ac.in/faculty/sa",
+      "imageSource": "http://faculty.iiitdmj.ac.in/proPic/1486987141.jpg",
+      "image": "/faculty/dr-sunil-agrawal.webp"
+    },
+    {
+      "id": "syam-kumar-chokka",
+      "name": "Syam Kumar Chokka",
+      "department": "Mechanical Engineering",
+      "departments": [
+        "me"
+      ],
+      "title": "Assistant Professor",
+      "interests": "Design of Adhesive Bonded Joints, Non Destructive Evaluation, Polymer Composites and Self-healing Composites",
+      "profileUrl": "http://faculty.iiitdmj.ac.in/faculty/syamkumar",
+      "imageSource": "http://faculty.iiitdmj.ac.in/proPic/Dr.SKC.jpg",
+      "image": "/faculty/syam-kumar-chokka.webp"
+    },
+    {
+      "id": "tanuja-sheorey",
+      "name": "Tanuja Sheorey",
+      "department": "Mechanical Engineering",
+      "departments": [
+        "me"
+      ],
+      "title": "Professor",
+      "interests": "Computational Fluid Dynamics,Micro-Fluidic devices",
+      "profileUrl": "http://faculty.iiitdmj.ac.in/faculty/tanush",
+      "imageSource": "http://faculty.iiitdmj.ac.in/proPic/1792996060.jpg",
+      "image": "/faculty/tanuja-sheorey.webp"
+    },
+    {
+      "id": "tripti-singh",
+      "name": "Tripti Singh",
+      "department": "Design Programme",
+      "departments": [
+        "design"
+      ],
+      "title": "Assistant Professor",
+      "interests": "Visual Communication, New Media",
+      "profileUrl": "http://faculty.iiitdmj.ac.in/faculty/tripti",
+      "imageSource": "http://faculty.iiitdmj.ac.in/proPic/1764051121.jpg",
+      "image": "/faculty/tripti-singh.webp"
+    },
+    {
+      "id": "trivesh-kumar",
+      "name": "Trivesh Kumar",
+      "department": "Electronics & Communications Engineering",
+      "departments": [
+        "ece"
+      ],
+      "title": "Assistant Professor",
+      "interests": "RF and Microwave Antennas",
+      "profileUrl": "http://faculty.iiitdmj.ac.in/faculty/trivesh",
+      "imageSource": "http://faculty.iiitdmj.ac.in/proPic/1504160445.jpg",
+      "image": "/faculty/trivesh-kumar.webp"
+    },
+    {
+      "id": "tushar-choudhary",
+      "name": "Tushar Choudhary",
+      "department": "Mechanical Engineering",
+      "departments": [
+        "me"
+      ],
+      "title": "Assistant Professor",
+      "interests": "CFD, FEA, Automobile, Thermodynamics, I.C. Engine, Manufacturing",
+      "profileUrl": "http://faculty.iiitdmj.ac.in/faculty/tushar.choudhary",
+      "imageSource": "http://faculty.iiitdmj.ac.in/proPic/tushar.png",
+      "image": "/faculty/tushar-choudhary.webp"
+    },
+    {
+      "id": "vijay-kumar-gupta",
+      "name": "Vijay Kumar Gupta",
+      "department": "Mechanical Engineering",
+      "departments": [
+        "me"
+      ],
+      "title": "Professor",
+      "interests": "Energy Harvesting, Smart Structures, MEMS, Finite Element Analysis, Robotics and Mechatronics, Mechanical Vibrations",
+      "profileUrl": "http://faculty.iiitdmj.ac.in/faculty/vkgupta",
+      "imageSource": "http://faculty.iiitdmj.ac.in/proPic/1790838698.jpg",
+      "image": "/faculty/vijay-kumar-gupta.webp"
+    },
+    {
+      "id": "yashpal-singh-katharria",
+      "name": "Yashpal Singh Katharria",
+      "department": "Physics",
+      "departments": [
+        "sciences"
+      ],
+      "title": "Assistant Professor",
+      "interests": "Semiconductor Thin Films and Devices",
+      "profileUrl": "http://faculty.iiitdmj.ac.in/faculty/yashpalk",
+      "imageSource": "http://faculty.iiitdmj.ac.in/proPic/1487051401.jpg",
+      "image": "/faculty/yashpal-singh-katharria.webp"
+    }
+  ]
+}

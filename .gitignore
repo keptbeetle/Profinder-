@@ -1,0 +1,7 @@
+node_modules/
+dist/
+storage/
+__pycache__/
+.vercel/
+.codex-attachments/
+.env*

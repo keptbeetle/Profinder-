@@ -1,0 +1,41 @@
+# Profinder
+
+Profinder is an independent faculty directory and student review site for IIITDM Jabalpur. Students can search by name, timetable code or branch, including partial names and typos. Each profile has an overall review tab and seven separate five-star discussions covering teaching clarity, proxy easiness, phone use, grading, DFP/PR project mentorship, PYQ repetition and lab grading. Faculty profiles show a decimal average and the number of ratings in each category. The overall rating averages the score of each review equally. Each review's score uses the categories the reviewer rated.
+
+## Run locally
+
+Use Node.js 22.13 or later.
+
+```powershell
+npm ci
+npm run dev
+```
+
+Open [Profinder on localhost](http://127.0.0.1:5173). The server creates `storage/reviews.sqlite` on startup. Reviews are shared by everyone visiting the same running instance. An anonymous browser cookie identifies the author's reviews for editing or deletion. Clearing the cookie removes access to those controls for past reviews. The app does not collect student names or emails or verify college enrollment.
+
+For a production build, run `npm run build` and then `npm start`. Use a persistent disk for SQLite. `HOST` and `PORT` control the listen address. `DB_PATH` sets the database path. Set `APP_ORIGIN` to the exact public HTTPS origin when running behind a reverse proxy so write requests validate the correct origin and review cookies use the Secure attribute.
+
+## Deploy to Vercel
+
+Vercel builds the Vite frontend and serves the API as a Node.js function. Connect a [Turso Marketplace database](https://vercel.com/marketplace/tursocloud) or set `TURSO_DATABASE_URL` and `TURSO_AUTH_TOKEN` in the Vercel project environment. The API creates the review tables on first use. Deploy again after adding the variables. A deployment without the database credentials serves the directory in read-only mode.
+
+The review schema upgrades older databases in place. The migration imports teaching, grading, optional campus ratings and existing comments. The retired Notes & PDFs category stays in the original table and does not count toward the new scores. Database triggers update directory totals whenever a review changes. A text-only overall review does not count as a vote. Faculty review lists load 12 at a time using an indexed cursor. Vercel briefly caches the public leaderboard at the edge. Responses that know which review belongs to the current browser are kept private.
+
+```powershell
+npx vercel login
+npx vercel link
+npx vercel deploy --prod
+```
+
+## Refresh the faculty data
+
+The checked-in snapshot covers the [IIITDM Jabalpur faculty directory](http://faculty.iiitdmj.ac.in/). It includes 64 directory entries and locally optimized faculty portraits. The importer captures the public profile details hosted by the directory and keeps external profile destinations as links.
+
+```powershell
+python -m pip install -r scripts/requirements.txt
+npm run scrape
+```
+
+The 68 faculty codes from the timetable sheet are maintained separately in `shared/directory.js`. Seven faculty appear only on that sheet and have initials in place of photographs. Both SGM and SGD match Gowthaman S. Three directory records have no supplied code. The combined directory has 71 profiles. Staff rows and timetable placeholders are excluded.
+
+The scraper writes `data/faculty.json`, `data/faculty-details.json`, and WebP portraits in `public/faculty/`. Restart the server after refreshing those files. Build again if serving the production bundle.

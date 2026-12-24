@@ -1,0 +1,8 @@
+.git
+.codex-attachments
+.env*
+.vercel
+node_modules
+dist
+storage
+scripts
