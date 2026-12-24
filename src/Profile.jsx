@@ -2,6 +2,8 @@ import { useEffect, useRef, useState } from 'react'
 import { Link, useLocation, useParams, useSearchParams } from 'react-router-dom'
 import { ArrowLeft, ArrowUpRight, BookOpen, ChevronDown, MessageCircle, Share2, Star, Trash2 } from 'lucide-react'
 import { api, facultyById, formatDate, departmentLabels } from './data.js'
+import { design } from './design.js'
+import { NightPortrait } from './NightPortrait.jsx'
 import { metrics } from '../shared/ratings.js'
 import { NotFound, Portrait } from './ui.jsx'
 
@@ -201,7 +203,7 @@ function ProfilePage({ person, refreshCommunity, notify }) {
           </div>
           {ready && !profile.readOnly && <button className="button peach" disabled={busy} onClick={() => select(null)}><MessageCircle size={17}/>Overall review likho</button>}
         </div>
-        <Portrait person={person} eager />
+        {design === 'midnight' ? <NightPortrait person={person} /> : <Portrait person={person} eager />}
       </div>
     </section>
     {profile.error ? <p role="alert">{profile.error}</p> : !ready ? <p role="status">Ratings aa rahi hain…</p> :

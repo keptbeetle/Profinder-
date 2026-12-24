@@ -6,26 +6,18 @@ import '@fontsource/instrument-serif/latin-400.css'
 import '@fontsource/instrument-serif/latin-400-italic.css'
 import '@fontsource/kalam/latin-700.css'
 import './styles.css'
+import { design } from './design.js'
 import App from './App.jsx'
 
-// Keep the comparison local to this tab, including on deep links and reloads.
-function useCampusDesign() {
-  const design = new URLSearchParams(location.search).get('design')
+async function start() {
   try {
-    if (design === 'campus') sessionStorage.setItem('profinder-design', design)
-    if (design === 'classic') sessionStorage.removeItem('profinder-design')
-    return sessionStorage.getItem('profinder-design') === 'campus'
+    if (design === 'campus') await import('./campus.css')
+    if (design === 'midnight') await import('./midnight.css')
   } catch {
-    return design === 'campus'
+    console.warn('Design preview unavailable. Showing the default styles.')
   }
-}
 
-function renderApp() {
   createRoot(document.getElementById('root')).render(<BrowserRouter><App /></BrowserRouter>)
 }
 
-if (useCampusDesign()) {
-  import('./campus.css').then(renderApp, renderApp)
-} else {
-  renderApp()
-}
+start()

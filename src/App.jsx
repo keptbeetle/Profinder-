@@ -5,6 +5,8 @@ import { api, departmentLabels, departments, faculty, facultyById, formatDate, s
 import { searchFaculty } from './search.js'
 import SearchBox from './SearchBox.jsx'
 import { metrics, reviewAverage } from '../shared/ratings.js'
+import { design } from './design.js'
+import { NightPortrait, featuredIds } from './NightPortrait.jsx'
 import Profile from './Profile.jsx'
 import { NotFound, Portrait, ratingText } from './ui.jsx'
 
@@ -55,6 +57,17 @@ function ScrollToRoute() {
 }
 
 function CampusCollage() {
+  if (design === 'midnight') {
+    return <div className="night-faculty">
+      {featuredIds.map(id => {
+        const person = facultyById.get(id)
+        return person && <Link key={id} to={`/faculty/${id}`} aria-label={person.name+' '+person.code}>
+          <NightPortrait person={person} />
+          <b>{person.code}</b>
+        </Link>
+      })}
+    </div>
+  }
   return <div className="campus-collage">
     <span className="collage-orbit" />
     {['amrita-bhattacharjee', 'ayan-seal', 'dip-prakash-samajdar'].map((id, index) => {

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <defs>
+    <radialGradient id="halo">
+      <stop stop-color="#ffedb3" stop-opacity=".45"/>
+      <stop offset="1" stop-color="#edfdff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <circle cx="100" cy="100" r="100" fill="url(#halo)"/>
+  <path d="M104 55A46 46 0 1 0 145 119A41 41 0 0 1 104 55Z" fill="#fff1b3"/>
+  <path d="M134 56q1 16 12 18-11 1-12 17-1-16-12-17 11-2 12-18m19 32q1 9 8 10-7 1-8 10-1-9-8-10 7-1 8-10" fill="#fffde8"/>
+</svg>
