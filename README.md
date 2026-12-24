@@ -15,6 +15,17 @@ Open [Profinder on localhost](http://127.0.0.1:5173). The server creates `storag
 
 For a production build, run `npm run build` and then `npm start`. Use a persistent disk for SQLite. `HOST` and `PORT` control the listen address. `DB_PATH` sets the database path. Set `APP_ORIGIN` to the exact public HTTPS origin when running behind a reverse proxy so write requests validate the correct origin and review cookies use the Secure attribute.
 
+## Run tests
+
+After `npm ci`, run `npm test` for the Node suite. Install headless Chromium once to run the Playwright tests.
+
+```powershell
+npx playwright install chromium --only-shell
+npm run test:e2e
+```
+
+Playwright builds the frontend and starts the app on `127.0.0.1:4174` with an in-memory SQLite database. Failed runs keep traces in `test-results/`.
+
 ## Deploy to Vercel
 
 Vercel builds the Vite frontend and serves the API as a Node.js function. Connect a [Turso Marketplace database](https://vercel.com/marketplace/tursocloud) or set `TURSO_DATABASE_URL` and `TURSO_AUTH_TOKEN` in the Vercel project environment. The API creates the review tables on first use. Deploy again after adding the variables. A deployment without the database credentials serves the directory in read-only mode.
