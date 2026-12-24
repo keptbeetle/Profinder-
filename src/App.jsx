@@ -107,7 +107,6 @@ function DepartmentFilters({ value, onChange }) {
 
 function Explore({ community, issue }) {
   const [params] = useSearchParams()
-  const { hash } = useLocation()
   const navigate = useNavigate()
   const reviewMode = params.get('review') === '1'
   const query = params.get('q') ?? ''
@@ -125,13 +124,14 @@ function Explore({ community, issue }) {
   })
 
   function updateFilters(changes) {
-    const next = new URLSearchParams(params)
+    // The URL can update before React renders the previous filter change.
+    const next = new URLSearchParams(window.location.search)
     next.delete('limit')
     for (const [key, value] of Object.entries(changes)) {
       if (value) next.set(key, value)
       else next.delete(key)
     }
-    navigate({ search: next.toString(), hash }, { replace: true })
+    navigate({ search: next.toString(), hash: window.location.hash }, { replace: true })
   }
 
   function grid(people) {

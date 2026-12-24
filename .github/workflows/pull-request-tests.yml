@@ -34,8 +34,8 @@ jobs:
           node-version: '22'
           cache: npm
       - run: npm ci
-      - name: Install headless Chromium and system dependencies
-        run: npx playwright install --with-deps --only-shell chromium
+      - name: Install Playwright browsers and system dependencies
+        run: npx playwright install --with-deps --only-shell chromium firefox webkit
       - run: npm run test:e2e
       - name: Upload Playwright failure traces
         if: failure()
