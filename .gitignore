@@ -1,6 +1,7 @@
 node_modules/
 dist/
 storage/
+test-results/
 __pycache__/
 .vercel/
 .codex-attachments/
