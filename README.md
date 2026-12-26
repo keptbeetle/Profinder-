@@ -38,6 +38,12 @@ npx vercel link
 npx vercel deploy --prod
 ```
 
+### Production review smoke test
+
+Connect this repository in the Vercel project's Git settings. Once the workflow is on `main`, Vercel's [production promotion event](https://github.com/vercel/repository-dispatch#supported-events) starts **Profinder production smoke test** in GitHub Actions when it promotes a deployment to `profinder-ten.vercel.app`. You can also run it manually from Actions on `main` after a CLI deployment.
+
+The test posts, edits, and deletes a labeled text-only review through the live UI. It checks the result after each reload. If the test fails, it uses the same anonymous session to remove its review via the API and retries cleanup in a separate Actions step if needed.
+
 ## Refresh the faculty data
 
 The checked-in snapshot covers the [IIITDM Jabalpur faculty directory](http://faculty.iiitdmj.ac.in/). It includes 64 directory entries and locally optimized faculty portraits. The importer captures the public profile details hosted by the directory and keeps external profile destinations as links.

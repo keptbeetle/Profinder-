@@ -1,0 +1,44 @@
+name: Profinder production smoke test
+
+on:
+  repository_dispatch:
+    types: [vercel.deployment.promoted]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  review:
+    name: Production review lifecycle
+    if: >-
+      github.repository == 'keptbeetle/Profinder-' &&
+      github.ref == 'refs/heads/main' &&
+      (github.event_name == 'workflow_dispatch' ||
+        (github.event.client_payload.environment == 'production' &&
+          contains(github.event.client_payload.alias, 'profinder-ten.vercel.app')))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    env:
+      SMOKE_BASE_URL: https://profinder-ten.vercel.app
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - name: Install headless Chromium
+        run: npx playwright install --with-deps --only-shell chromium
+      - name: Post, edit, and delete a temporary review
+        id: smoke
+        env:
+          SMOKE_STATE_FILE: ${{ runner.temp }}/profinder-smoke-${{ github.run_id }}-${{ github.run_attempt }}.json
+        run: npm run test:smoke
+      - name: Retry temporary review cleanup
+        if: ${{ always() && (steps.smoke.outcome == 'failure' || steps.smoke.outcome == 'cancelled') }}
+        env:
+          SMOKE_STATE_FILE: ${{ runner.temp }}/profinder-smoke-${{ github.run_id }}-${{ github.run_attempt }}.json
+        run: npm run test:smoke -- --cleanup

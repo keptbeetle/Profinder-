@@ -12,7 +12,8 @@
     "start": "node server/index.js",
     "scrape": "python scripts/scrape_faculty.py",
     "test": "node --test",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "test:smoke": "node smoke/review.js"
   },
   "dependencies": {
     "@fontsource-variable/bricolage-grotesque": "^5.3.2",
