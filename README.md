@@ -47,6 +47,8 @@ python -m pip install -r scripts/requirements.txt
 npm run scrape
 ```
 
-The 68 faculty codes from the timetable sheet are maintained separately in `shared/directory.js`. Seven faculty appear only on that sheet and have initials in place of photographs. Both SGM and SGD match Gowthaman S. Three directory records have no supplied code. The combined directory has 71 profiles. Staff rows and timetable placeholders are excluded.
+The 68 faculty codes from the timetable sheet are maintained separately in `shared/directory.js`. Seven timetable entries are absent from the faculty portal. Six have local portraits sourced from IIITDM department pages, its Asi@Connect project, and the workshop linked from the institute's news page. The remaining profile displays initials. [CSE web team](https://cse.iiitdmj.ac.in/webteam.php), [ECE faculty](https://ece.iiitdmj.ac.in/faculty.html), [Asi@Connect team](https://asia-connect.iiitdmj.ac.in/People.html), [Asi@Connect experts](https://www.iiitdmj.ac.in/asia-connect.iiitdmj.ac.in/SDP-2_Expert.html), [IIITDM news and events](https://www.iiitdmj.ac.in/news_events.php).
+
+Both SGM and SGD match Gowthaman S. Three directory records have no supplied code. The combined directory has 71 profiles. Staff rows and timetable placeholders are excluded.
 
 The scraper writes `data/faculty.json`, `data/faculty-details.json`, and WebP portraits in `public/faculty/`. Restart the server after refreshing those files. Build again if serving the production bundle.
