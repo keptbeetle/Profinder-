@@ -24,15 +24,28 @@ const codes = {
   NRJ: 'nihar-ranjan-jena', SSL: 'subir-lamba', YSK: 'yashpal-singh-katharria',
 }
 const byId = new Map(Object.entries(codes).map(([code, id]) => [id, code]))
+const timetablePortraits = {
+  ACP: 'https://cse.iiitdmj.ac.in/assets/img/Webteam/acp.jpg',
+  MSg: 'https://www.iiitdmj.ac.in/asia-connect.iiitdmj.ac.in/img/Iot_Expert/Dr_munesh_singh.jpg',
+  ND: 'https://asia-connect.iiitdmj.ac.in/img/our-team/Neelam%20D.jpg',
+  RKS: 'https://www.wadla.in/assets/Dr.%20Rakesh%20Kumar%20Sanodiya-DdXW6yC6.jpg',
+  PNK: 'https://ece.iiitdmj.ac.in/img/pnkondekar.jpg',
+  PS: 'https://ece.iiitdmj.ac.in/img/Pankaj%20Photo.jpg',
+}
 const additional = [
   ['ACP', 'Avinash Chandra Pandey', 'cse'], ['MSg', 'Munesh Singh', 'cse'],
-  ['ND', 'Neelam Dayal', 'cse'], ['RKS', 'Rakesh Kumar Samodiya', 'cse'],
+  ['ND', 'Neelam Dayal', 'cse'], ['RKS', 'Rakesh Kumar Sanodiya', 'cse'],
   ['PNK', 'P. N. Kondekar', 'ece'], ['PS', 'Pankaj Sharma', 'ece'], ['PSK', 'Parikshit Kundu', 'me'],
 ].filter(([code]) => !directory.faculty.some(p => p.id === codes[code]))
-  .map(([code, name, branch]) => ({
-    id: codes[code], name, departments: [branch], sheetOnly: true,
-    department: departments.find(d => d.id === branch).name,
-  }))
+  .map(([code, name, branch]) => {
+    const imageSource = timetablePortraits[code] ?? null
+    return {
+      id: codes[code], name, departments: [branch], sheetOnly: true,
+      department: departments.find(d => d.id === branch).name,
+      imageSource,
+      image: imageSource ? `/faculty/${codes[code]}.webp` : null,
+    }
+  })
 export const faculty = [...directory.faculty, ...additional].map(person => ({
   ...person, code: byId.get(person.id),
   // The two copies of row 50 show different last letters.
