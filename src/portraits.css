@@ -1,0 +1,4 @@
+/* Keep a visible fallback and stable bounds while a portrait loads or retries. */
+.portrait { position: relative; }
+.portrait img { position: absolute; inset: 0; }
+.portrait img[data-loaded="false"] { opacity: 0; }

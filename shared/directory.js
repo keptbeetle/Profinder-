@@ -31,6 +31,7 @@ const timetablePortraits = {
   RKS: 'https://www.wadla.in/assets/Dr.%20Rakesh%20Kumar%20Sanodiya-DdXW6yC6.jpg',
   PNK: 'https://ece.iiitdmj.ac.in/img/pnkondekar.jpg',
   PS: 'https://ece.iiitdmj.ac.in/img/Pankaj%20Photo.jpg',
+  PSK: 'https://home.iitk.ac.in/~ashoke/img/former-members/parikshit.jpg',
 }
 const additional = [
   ['ACP', 'Avinash Chandra Pandey', 'cse'], ['MSg', 'Munesh Singh', 'cse'],

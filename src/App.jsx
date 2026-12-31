@@ -147,7 +147,7 @@ function Explore({ community, issue }) {
 
   function grid(people) {
     return <div className="faculty-grid">
-      {people.map((person, index) => <FacultyCard key={person.id} person={person} score={stats[person.id]} reviewMode={reviewMode} eager={!grouped && index < 6} directoryPath={directoryPath} />)}
+      {people.map(person => <FacultyCard key={person.id} person={person} score={stats[person.id]} reviewMode={reviewMode} eager directoryPath={directoryPath} />)}
     </div>
   }
 
