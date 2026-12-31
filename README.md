@@ -2,6 +2,8 @@
 
 Profinder is an independent faculty directory and student review site for IIITDM Jabalpur. Students can search by name, timetable code or branch, including partial names and typos. Each profile has an overall review tab and seven separate five-star discussions covering teaching clarity, proxy easiness, phone use, grading, DFP/PR project mentorship, PYQ repetition and lab grading. Faculty profiles show a decimal average and the number of ratings in each category. The overall rating averages the score of each review equally. Each review's score uses the categories the reviewer rated.
 
+The default HUD uses cyan controls and full-color faculty photos. Displayed ratings of 4.0 and up are green, 3.0–3.9 are amber and lower ratings are red. The leaderboard checks `/api/rankings` every five seconds while visible. It pauses in background tabs and backs off after network errors. Vercel can share public ranking totals for two seconds across requests.
+
 ## Run locally
 
 Use Node.js 22.13 or later.

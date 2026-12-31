@@ -2,7 +2,7 @@ import { randomUUID } from 'node:crypto'
 import { expect, test } from '@playwright/test'
 
 function ownReview(discussion) {
-  return discussion.getByRole('article').filter({ hasText: 'Tumhara review' })
+  return discussion.getByRole('article').filter({ hasText: 'Your review' })
 }
 
 function teachingRating(discussion, stars) {
@@ -12,12 +12,12 @@ function teachingRating(discussion, stars) {
 
 async function postReview(page, comment) {
   await page.goto('/faculty/atul-gupta')
-  await page.getByRole('button', { name: 'Overall review likho' }).click()
+  await page.getByRole('button', { name: 'Write overall review' }).click()
   const discussion = page.getByRole('region', { name: 'Overall review', exact: true })
-  await discussion.getByRole('textbox', { name: 'Apna review likho' }).fill(comment)
-  await discussion.getByText('Stars do · 7 fields', { exact: true }).click()
+  await discussion.getByRole('textbox', { name: 'Write your review' }).fill(comment)
+  await discussion.getByText('Rate 7 categories', { exact: true }).click()
   await teachingRating(discussion, 4).click()
-  await discussion.getByRole('button', { name: 'Review bhejo' }).click()
+  await discussion.getByRole('button', { name: 'Submit review' }).click()
   await expect(ownReview(discussion).getByText(comment, { exact: true })).toBeVisible()
   return discussion
 }
@@ -38,13 +38,13 @@ test('edits the comment and rating on an existing review', async ({ page }) => {
   const discussion = await postReview(page, comment)
 
   await page.reload()
-  const commentBox = discussion.getByRole('textbox', { name: 'Apna review likho' })
+  const commentBox = discussion.getByRole('textbox', { name: 'Write your review' })
   await expect(commentBox).toHaveValue(comment)
   await commentBox.fill(updatedComment)
-  await discussion.getByText('Stars do · 7 fields', { exact: true }).click()
+  await discussion.getByText('Rate 7 categories', { exact: true }).click()
   await expect(teachingRating(discussion, 4)).toHaveAttribute('aria-pressed', 'true')
   await teachingRating(discussion, 5).click()
-  await discussion.getByRole('button', { name: 'Update karo' }).click()
+  await discussion.getByRole('button', { name: 'Save changes' }).click()
   await expect(ownReview(discussion).getByText(updatedComment, { exact: true })).toBeVisible()
 
   await page.reload()
@@ -58,7 +58,7 @@ test('deletes a review after confirming the prompt', async ({ page }) => {
   const comment = `Useful practice problems (${randomUUID()})`
   const discussion = await postReview(page, comment)
 
-  const remove = discussion.getByRole('button', { name: 'Iss prof par meri saari ratings aur comments hatao' })
+  const remove = discussion.getByRole('button', { name: 'Delete all my ratings and comments for this professor' })
   const [dialogType] = await Promise.all([
     page.waitForEvent('dialog').then(async dialog => {
       await dialog.accept()
@@ -67,10 +67,10 @@ test('deletes a review after confirming the prompt', async ({ page }) => {
     remove.click(),
   ])
   expect(dialogType).toBe('confirm')
-  await expect(page.getByText('Review delete ho gaya.', { exact: true })).toBeVisible()
+  await expect(page.getByText('Review deleted.', { exact: true })).toBeVisible()
 
   await page.reload()
-  await expect(discussion.getByRole('button', { name: 'Review bhejo' })).toBeEnabled()
-  await expect(discussion.getByRole('textbox', { name: 'Apna review likho' })).toHaveValue('')
+  await expect(discussion.getByRole('button', { name: 'Submit review' })).toBeEnabled()
+  await expect(discussion.getByRole('textbox', { name: 'Write your review' })).toHaveValue('')
   await expect(discussion.getByText(comment, { exact: true })).toHaveCount(0)
 })

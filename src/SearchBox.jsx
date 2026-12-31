@@ -43,16 +43,16 @@ export default function SearchBox({ query, change, results, directoryPath, revie
     <Search size={21} aria-hidden="true" />
     <input id="faculty-search" aria-label="Search by professor name, code or branch" role="combobox" aria-expanded={visible}
       aria-controls="suggestions" aria-autocomplete="list" aria-activedescendant={visible && options[cursor] ? 'suggestion-'+cursor : undefined}
-      autoComplete="off" maxLength={100} placeholder="Naam, code ya branch…" value={query}
+      autoComplete="off" maxLength={100} placeholder="Name, code, branch…" value={query}
       onChange={e => type(e.target.value)} onFocus={() => setOpen(true)} onKeyDown={move} />
     {query && <button type="button" className="icon-button search-clear" aria-label="Clear search" onClick={() => { type(''); document.getElementById('faculty-search').focus() }}><X size={17} /></button>}
-    <button type="submit" className="button button-primary search-submit" aria-label="Dhoondo · Show search results"><span>Dhoondo</span><ArrowRight size={17} /></button>
+    <button type="submit" className="button button-primary search-submit" aria-label="Search faculty"><span>Search</span><ArrowRight size={17} /></button>
     <div id="suggestions" className="suggestions" hidden={!visible} role="listbox" aria-label="Matching professors">
       {options.map((person,i) => <div key={person.id} role="option" id={'suggestion-'+i} aria-selected={cursor===i}
         onMouseDown={event => event.preventDefault()} onClick={() => choose(person)}>
         <Portrait person={person}/><strong>{person.name}</strong><small>{departmentLabels[person.departments[0]]}</small><b>{person.code}</b>
       </div>)}
-      {!options.length && <div role="option" aria-disabled="true" aria-selected="false">Koi match nahi mila. Branch filter check karo.</div>}
+      {!options.length && <div role="option" aria-disabled="true" aria-selected="false">No matches. Check your branch filter.</div>}
     </div>
   </form>
 }

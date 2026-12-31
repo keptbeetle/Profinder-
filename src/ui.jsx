@@ -3,7 +3,13 @@ import { ArrowLeft, Search } from 'lucide-react'
 import { Link } from 'react-router-dom'
 
 export function ratingText(count) {
-  return `${count} ${count === 1 ? 'review' : 'reviews'}`
+  return `${count} ${count === 1 ? 'rating' : 'ratings'}`
+}
+
+export function signal(value) {
+  if (!value) return undefined
+  const displayed = Number(value.toFixed(1))
+  return displayed >= 4 ? 'high' : displayed < 3 ? 'low' : 'mid'
 }
 
 export function Portrait({ person, className = '', eager = false }) {

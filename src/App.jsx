@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react'
+import { Atom, Braces, Cog, Cpu, Landmark, Palette, University } from 'lucide-react'
 import { ArrowDown, ArrowRight, ArrowUpRight, BookOpen, Check, ChevronDown, GraduationCap, LayoutGrid, LockKeyhole, MessageSquare, PenLine, Search, SlidersHorizontal, Sparkles, Star, Trophy, Users } from 'lucide-react'
 import { Link, NavLink, Route, Routes, useLocation, useNavigate, useSearchParams } from 'react-router-dom'
 import { api, departmentLabels, departments, faculty, facultyById, formatDate, source } from './data.js'
@@ -8,15 +9,17 @@ import { metrics, reviewAverage } from '../shared/ratings.js'
 import { design } from './design.js'
 import { NightPortrait, featuredIds } from './NightPortrait.jsx'
 import Profile from './Profile.jsx'
-import { NotFound, Portrait, ratingText } from './ui.jsx'
+import { NotFound, Portrait, ratingText, signal } from './ui.jsx'
 
+const hud = design === 'hud'
+const branchIcons = { cse: Braces, design: Palette, ece: Cpu, me: Cog, sciences: Atom, arts: Landmark }
 const blankCommunity = { stats: {}, recent: [] }
 const pageSize = 12
 const orderByName = (a, b) => a.name.replace(/^Dr\.?\s+/i, '').localeCompare(b.name.replace(/^Dr\.?\s+/i, ''))
 
 function Brand() {
   return <Link className="brand" to="/" aria-label="Profinder home">
-    <span className="brand-mark"><GraduationCap size={23} strokeWidth={2.1} /></span>
+    {!hud && <span className="brand-mark"><GraduationCap size={23} strokeWidth={2.1} /></span>}
     <span>Profinder<span className="brand-dot">.</span></span>
   </Link>
 }
@@ -26,11 +29,11 @@ function Header({ readOnly }) {
     <div className="container header-inner">
       <Brand />
       <nav className="primary-nav" aria-label="Main navigation">
-        <NavLink to="/" end>Saare profs</NavLink>
+        <NavLink to="/" end>All faculty</NavLink>
         <NavLink to="/leaderboard">Leaderboard</NavLink>
-        <NavLink to="/my-reviews">Mere reviews</NavLink>
+        <NavLink to="/my-reviews">My reviews</NavLink>
       </nav>
-      {!readOnly && <Link className="button button-primary header-action" to="/?review=1#directory"><PenLine size={16} /> <span>Review likho</span></Link>}
+      {!readOnly && <Link className="button button-primary header-action" to="/?review=1#directory"><PenLine size={16} /> <span>Write review</span></Link>}
     </div>
   </header>
 }
@@ -92,16 +95,24 @@ function FacultyCard({ person, score, reviewMode, eager, directoryPath }) {
       </div>
     </div>
     <div className="faculty-card-bottom">
-      <span className={`rating-label ${score ? 'has-rating' : ''}`}><Star size={16} fill={score ? 'currentColor' : 'none'} /> {score ? <><b>{score.average.toFixed(1)}</b> <span>({score.count})</span></> : 'Pehli rating do'}</span>
-      <span className="text-link">{reviewMode ? 'Review likho' : 'Profile dekho'} <ArrowUpRight size={15} /></span>
+      <span data-signal={signal(score?.average)} className={`rating-label ${score ? 'has-rating' : ''}`}><Star size={16} fill={score ? 'currentColor' : 'none'} /> {score ? <><b>{score.average.toFixed(1)}</b> <span>({score.count})</span></> : 'No ratings yet'}</span>
+      <span className="text-link">{reviewMode ? 'Write review' : 'View profile'} <ArrowUpRight size={15} /></span>
     </div>
   </Link>
 }
 
 function DepartmentFilters({ value, onChange }) {
   return <div className="department-filters" role="group" aria-label="Filter by department">
-    <button className={`filter ${value === 'all' ? 'selected' : ''}`} aria-pressed={value === 'all'} onClick={() => onChange('all')}><LayoutGrid size={15} /> Sabhi branches</button>
-    {departments.map(({ id, name }) => <button key={id} className={`filter ${value === id ? 'selected' : ''}`} aria-pressed={value === id} aria-label={name === departmentLabels[id] ? name : departmentLabels[id]+' · '+name} onClick={() => onChange(id)}>{departmentLabels[id]}</button>)}
+    <button className={`filter ${value === 'all' ? 'selected' : ''}`} aria-pressed={value === 'all'} onClick={() => onChange('all')}><LayoutGrid size={15} /> All branches</button>
+    {departments.map(({ id, name }) => {
+      const Icon = branchIcons[id]
+      return <button key={id} className={`filter ${value === id ? 'selected' : ''}`}
+        aria-pressed={value === id} aria-label={name === departmentLabels[id] ? name : departmentLabels[id]+' · '+name}
+        onClick={() => onChange(id)}>
+        {hud && Icon && <Icon size={17} aria-hidden="true" />}
+        {departmentLabels[id]}
+      </button>
+    })}
   </div>
 }
 
@@ -140,14 +151,20 @@ function Explore({ community, issue }) {
     </div>
   }
 
+  const counts = <div className="directory-stats">
+    <span><Users size={17} /><b>{faculty.length}</b> faculty</span>
+    <span><BookOpen size={17} /><b>{departments.length}</b> branches</span>
+  </div>
+  const branches = <DepartmentFilters value={department} onChange={value => updateFilters({ department: value === 'all' ? '' : value })} />
+
   return <main id="main" className="container explore-page">
     <section className="hero" aria-labelledby="page-title">
       <div className="hero-copy">
         <p className="eyebrow"><span className="eyebrow-dot" /> IIITDM Jabalpur</p>
-        <h1 id="page-title">Prof ka scene<br /><em>kya hai?</em></h1>
-        <p className="hero-description">Proxy, PYQs ya grading? Seniors se jaan lo.</p>
+        <h1 id="page-title">Faculty<br /><em>search</em></h1>
+        <p className="hero-description">Student reviews on classes, exams and grading.</p>
         <SearchBox query={query} change={q => updateFilters({ q })} results={matches} directoryPath={directoryPath} reviewMode={reviewMode} />
-        <p className="hero-privacy"><LockKeyhole size={14} /> {community.readOnly ? 'Faculty directory preview · Reviews coming soon' : 'Naam private rahega · Login ki zaroorat nahi'}</p>
+        <p className="hero-privacy"><LockKeyhole size={14} /> {community.readOnly ? 'Faculty directory preview · Reviews coming soon' : 'Anonymous · No login required'}</p>
       </div>
       <CampusCollage />
     </section>
@@ -155,13 +172,21 @@ function Explore({ community, issue }) {
     <section className="directory" id="directory" aria-labelledby="directory-title">
       <div className="directory-heading">
         <div>
-          <h2 id="directory-title">Kaun se prof?</h2>
-          <p>{reviewMode ? 'Review likhne ke liye prof chuno.' : 'Profile kholo, ratings dekho aur apna experience batao.'}</p>
+          <h2 id="directory-title">Faculty roster</h2>
+          <p>{reviewMode ? 'Choose a professor to review.' : 'Open a profile to see ratings and share your experience.'}</p>
         </div>
-        <div className="directory-stats"><span><Users size={17} /><b>{faculty.length}</b> faculty</span><span><BookOpen size={17} /><b>{departments.length}</b> branches</span></div>
+        {!hud && counts}
       </div>
       <div className="directory-tools">
-        <DepartmentFilters value={department} onChange={value => updateFilters({ department: value === 'all' ? '' : value })} />
+        {hud ? <div className="hud-rail">
+          <div className="rail-inner">
+            <div className="rail-heading">
+              <University size={26} aria-hidden="true" />
+              {counts}
+            </div>
+            {branches}
+          </div>
+        </div> : branches}
         <div className="sorts"><button className={`filter ${grouped ? 'selected' : ''}`} aria-pressed={grouped} onClick={() => updateFilters({ group: grouped ? '' : 'branch', department: '' })}><BookOpen size={16}/> Group by branch</button>
         <label className="sort-control"><SlidersHorizontal size={16} /><span className="sr-only">Sort faculty</span><select value={sort} onChange={event => updateFilters({ sort: event.target.value === 'name' ? '' : event.target.value })}>
           <option value="name">{query.trim() ? 'Best match' : 'Name (A–Z)'}</option><option value="rating">Highest rated</option><option value="reviews">Most reviewed</option>
@@ -175,12 +200,12 @@ function Explore({ community, issue }) {
         return people.length > 0 && <section className="branch-group" key={branch.id}>
           <h3>{branch.name} <small>{people.length}</small></h3>{grid(people)}
         </section>
-      }) : grid(filtered.slice(0, limit)) : <div className="empty-state"><Search size={28} /><h3>Koi prof nahi mila</h3><p>Try another name or choose a different department.</p><button className="button button-outline" onClick={() => updateFilters({ q: '', department: '' })}>Reset filters</button></div>}
-      {!grouped && filtered.length > limit && <div className="more-row"><button className="button button-outline" onClick={() => updateFilters({ limit: String(limit + pageSize) })}>Aur profs dekho <ArrowDown size={16} /></button></div>}
+      }) : grid(filtered.slice(0, limit)) : <div className="empty-state"><Search size={28} /><h3>No faculty found</h3><p>Try another name or choose a different department.</p><button className="button button-outline" onClick={() => updateFilters({ q: '', department: '' })}>Reset filters</button></div>}
+      {!grouped && filtered.length > limit && <div className="more-row"><button className="button button-outline" onClick={() => updateFilters({ limit: String(limit + pageSize) })}>Show more faculty <ArrowDown size={16} /></button></div>}
     </section>
 
     {community.recent.length > 0 && <section className="activity-section" aria-labelledby="activity-title">
-      <h2 id="activity-title">Campus ki taaza raay</h2>
+      <h2 id="activity-title">Latest student reviews</h2>
       <div className="activity-grid">{community.recent.filter(review => facultyById.has(review.facultyId)).slice(0, 3).map(review => <ReviewPreview key={review.id} review={review} />)}</div>
     </section>}
   </main>
@@ -191,23 +216,69 @@ function ReviewPreview({ review }) {
   const metric = !review.comment && metrics.find(m => review[m.id+'Note'])
   const average = reviewAverage(review)
   return <article className="review-preview">
-    <div className="review-preview-top"><Link to={`/faculty/${person.id}${metric ? '?field='+metric.id : ''}`}>{person.name} <ArrowUpRight size={15} /></Link>{average != null && <span className="score-pill"><Star size={14} fill="currentColor" /> {average.toFixed(1)}</span>}</div>
-    <p>{metric ? <><b>{metric.label} · </b>{review[metric.id+'Note']}</> : review.comment || 'Nayi rating mili!'}</p>
+    <div className="review-preview-top"><Link to={`/faculty/${person.id}${metric ? '?field='+metric.id : ''}`}>{person.name} <ArrowUpRight size={15} /></Link>{average != null && <span className="score-pill" data-signal={signal(average)}><Star size={14} fill="currentColor" /> {average.toFixed(1)}</span>}</div>
+    <p>{metric ? <><b>{metric.label} · </b>{review[metric.id+'Note']}</> : review.comment || 'New rating submitted.'}</p>
     <small>{review.course ? `${review.course} · ` : ''}{formatDate(review.publishedAt)}</small>
   </article>
 }
 
-function Leaderboard({ community, loading, issue }) {
+function Leaderboard() {
+  const [snapshot, setSnapshot] = useState(null)
+  const [offline, setOffline] = useState(false)
+  useEffect(() => {
+    let timer, request
+    let delay = 5000
+    function stop() {
+      clearTimeout(timer)
+      request?.abort()
+      request = null
+    }
+    async function poll() {
+      stop()
+      if (document.hidden) return
+      const controller = new AbortController()
+      request = controller
+      const timeout = setTimeout(() => controller.abort(), 10000)
+      try {
+        const result = await api('rankings', { signal: controller.signal })
+        if (request !== controller) return
+        setSnapshot(result)
+        setOffline(false)
+        delay = 5000
+      } catch {
+        if (request !== controller) return
+        setOffline(true)
+        delay = Math.min(delay * 2, 30000)
+      } finally {
+        clearTimeout(timeout)
+        if (request === controller) timer = setTimeout(poll, delay)
+      }
+    }
+    document.addEventListener('visibilitychange', poll)
+    poll()
+    return () => {
+      document.removeEventListener('visibilitychange', poll)
+      stop()
+    }
+  }, [])
+  const stats = snapshot?.stats || {}
   const [department, setDepartment] = useState('all')
-  const ranked = faculty.filter(person => community.stats[person.id] && (department === 'all' || person.departments.includes(department)))
-    .sort((a, b) => community.stats[b.id].average - community.stats[a.id].average || community.stats[b.id].count - community.stats[a.id].count || orderByName(a, b))
+  const ranked = faculty.filter(person => stats[person.id] && (department === 'all' || person.departments.includes(department)))
+    .sort((a, b) => stats[b.id].average - stats[a.id].average || stats[b.id].count - stats[a.id].count || orderByName(a, b))
   return <main id="main" className="container inner-page">
-    <section className="page-intro"><span className="intro-icon"><Trophy size={26} /></span><h1>Leaderboard</h1><p>Kis prof ko mile sabse zyada stars? Har student ki average rating ek baar count hoti hai.</p></section>
+    <section className="page-intro">
+      <span className="intro-icon"><Trophy size={26} /></span>
+      <h1>Leaderboard</h1>
+      <p>Ranked by average rating. Each student counts once per professor.</p>
+      <p role="status" className="live-status" data-signal={offline ? 'low' : snapshot && !snapshot.readOnly ? 'live' : undefined}>
+        {offline ? 'Updates paused · Retrying…' : !snapshot ? 'Connecting…' : snapshot.readOnly ? 'Preview' : 'Live · Refreshes every 5s'}
+      </p>
+    </section>
     <DepartmentFilters value={department} onChange={setDepartment} />
-    {loading || issue ? <p role="status" className="inline-notice">{issue || 'Loading rankings…'}</p> : ranked.length ? <ol className="leaderboard-list">{ranked.map((person, index) => {
-      const score = community.stats[person.id]
-      return <li key={person.id}><Link to={`/faculty/${person.id}`} className="leaderboard-row"><span className="rank-number">{index + 1}</span><Portrait person={person} /><span className="rank-person"><strong>{person.name}</strong><small>{person.department}</small></span><span className="rank-rating"><span className="score-pill"><Star size={15} fill="currentColor" /> {score.average.toFixed(1)}</span><small>{ratingText(score.count)}</small></span><ArrowUpRight size={18} className="rank-arrow" /></Link></li>
-    })}</ol> : <div className="empty-state"><Trophy size={30} /><h2>Abhi koi ranking nahi</h2><p>{community.readOnly ? 'The leaderboard will open when student reviews are enabled.' : 'Faculty appear here after receiving their first student review.'}</p>{!community.readOnly && <Link to="/?review=1#directory" className="button button-primary">Review likho <ArrowRight size={16} /></Link>}</div>}
+    {!snapshot ? null : ranked.length ? <ol className="leaderboard-list">{ranked.map((person, index) => {
+      const score = stats[person.id]
+      return <li key={person.id}><Link to={`/faculty/${person.id}`} className="leaderboard-row"><span className="rank-number">{index + 1}</span><Portrait person={person} /><span className="rank-person"><strong>{person.name}</strong><small>{person.department}</small></span><span className="rank-rating"><span className="score-pill" key={score.average} data-signal={signal(score.average)}><Star size={15} fill="currentColor" /> {score.average.toFixed(1)}</span><small>{ratingText(score.count)}</small></span><ArrowUpRight size={18} className="rank-arrow" /></Link></li>
+    })}</ol> : <div className="empty-state"><Trophy size={30} /><h2>No rankings yet</h2><p>{snapshot.readOnly ? 'The leaderboard will open when student reviews are enabled.' : 'Faculty appear here after receiving their first star rating.'}</p>{!snapshot.readOnly && <Link to="/?review=1#directory" className="button button-primary">Write review <ArrowRight size={16} /></Link>}</div>}
   </main>
 }
 
@@ -219,15 +290,14 @@ function MyReviews({ readOnly }) {
     return () => { current = false }
   }, [])
   return <main id="main" className="container inner-page">
-    <section className="page-intro"><span className="intro-icon"><MessageSquare size={26} /></span><h1>Mere reviews</h1><p>Iss browser se diye gaye reviews yahan dekho, edit karo ya hatao.</p></section>
-    {readOnly ? <div className="empty-state"><MessageSquare size={30} /><h2>Reviews are coming soon</h2><p>You can browse faculty profiles in the meantime.</p></div> : state.loading || state.error ? <p role="status" className="inline-notice">{state.error || 'Loading your reviews…'}</p> : state.reviews.length ? <div className="activity-grid">{state.reviews.filter(review => facultyById.has(review.facultyId)).map(review => <ReviewPreview key={review.id} review={review} />)}</div> : <div className="empty-state"><MessageSquare size={30} /><h2>Abhi tak koi review nahi</h2><p>Share what helped you learn and what could improve.</p><Link to="/?review=1#directory" className="button button-primary">Find a professor <ArrowRight size={16} /></Link></div>}
+    <section className="page-intro"><span className="intro-icon"><MessageSquare size={26} /></span><h1>My reviews</h1><p>View, edit or delete reviews you submitted from this browser.</p></section>
+    {readOnly ? <div className="empty-state"><MessageSquare size={30} /><h2>Reviews are coming soon</h2><p>You can browse faculty profiles in the meantime.</p></div> : state.loading || state.error ? <p role="status" className="inline-notice">{state.error || 'Loading your reviews…'}</p> : state.reviews.length ? <div className="activity-grid">{state.reviews.filter(review => facultyById.has(review.facultyId)).map(review => <ReviewPreview key={review.id} review={review} />)}</div> : <div className="empty-state"><MessageSquare size={30} /><h2>No reviews yet</h2><p>Share what helped you learn and what could improve.</p><Link to="/?review=1#directory" className="button button-primary">Find a professor <ArrowRight size={16} /></Link></div>}
   </main>
 }
 
 export default function App() {
   const { pathname } = useLocation()
   const [community, setCommunity] = useState(blankCommunity)
-  const [loading, setLoading] = useState(true)
   const [issue, setIssue] = useState('')
   const [notice, setNotice] = useState('')
   const refresh = useCallback(async (fresh = false) => {
@@ -236,8 +306,6 @@ export default function App() {
       setIssue('')
     } catch {
       setIssue('Student ratings are temporarily unavailable.')
-    } finally {
-      setLoading(false)
     }
   }, [])
   useEffect(() => { refresh() }, [refresh])
@@ -253,7 +321,7 @@ export default function App() {
     <ScrollToRoute />
     <Routes>
       <Route path="/" element={<Explore community={community} issue={issue} />} />
-      <Route path="/leaderboard" element={<Leaderboard community={community} loading={loading} issue={issue} />} />
+      <Route path="/leaderboard" element={<Leaderboard />} />
       <Route path="/my-reviews" element={<MyReviews readOnly={community.readOnly} />} />
       <Route path="/faculty/:id" element={<Profile refreshCommunity={refresh} notify={setNotice} />} />
       <Route path="*" element={<NotFound />} />

@@ -1,3 +1,8 @@
+@import '@fontsource-variable/dm-sans/wght.css';
+@import '@fontsource/instrument-serif/latin-400.css';
+@import '@fontsource/instrument-serif/latin-400-italic.css';
+@import '@fontsource/kalam/latin-700.css';
+
 :root {
   font-family: 'DM Sans Variable', 'Segoe UI', sans-serif;
   color: #302040;

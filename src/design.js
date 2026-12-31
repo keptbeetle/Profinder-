@@ -1,15 +1,15 @@
-// Keep the preview local to one tab while navigating across the directory.
+// Comparisons stay in this tab, including across profile links and refreshes.
+const designs = ['hud', 'classic', 'campus', 'midnight']
+
 function selectedDesign() {
   const requested = new URLSearchParams(location.search).get('design')
   const key = 'profinder-design'
   try {
-    if (requested === 'classic') sessionStorage.removeItem(key)
-    if (requested === 'campus' || requested === 'midnight') {
-      sessionStorage.setItem(key, requested)
-    }
-    return sessionStorage.getItem(key) || 'classic'
+    if (designs.includes(requested)) sessionStorage.setItem(key, requested)
+    const saved = sessionStorage.getItem(key)
+    return designs.includes(saved) ? saved : 'hud'
   } catch {
-    return requested || 'classic'
+    return designs.includes(requested) ? requested : 'hud'
   }
 }
 

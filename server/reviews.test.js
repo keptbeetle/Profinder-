@@ -76,6 +76,9 @@ test('the HTTP API migrates legacy campus ratings and aggregates new reviews wit
   assert.equal(communityResponse.status, 200)
   const community = await communityResponse.json()
   assert.deepEqual(community.stats['ayan-seal'], { average: 3, count: 2 })
+  const rankings = await fetch(`${api}/rankings`)
+  assert.equal(rankings.headers.get('set-cookie'), null)
+  assert.deepEqual(await rankings.json(), { stats: community.stats })
 })
 
 test('independent field updates, equal reviewer weights, text-only comments and deletion', async t => {
