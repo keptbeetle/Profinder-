@@ -1,6 +1,26 @@
 import { randomUUID } from 'node:crypto'
 import { expect, test } from '@playwright/test'
 
+test('updates a filtered leaderboard after another visitor changes a rating', async ({ page, request }, testInfo) => {
+  const ids = ['munesh-singh', 'neelam-dayal', 'akshay-pandey', 'avinash-chandra-pandey']
+  const id = ids[testInfo.config.projects.indexOf(testInfo.project)]
+  const endpoint = '/api/faculty/' + id + '/review'
+  try {
+    expect((await request.post(endpoint, { data: { teaching: 2 } })).ok()).toBeTruthy()
+    await page.goto('/leaderboard')
+    await expect(page.locator('.live-status')).toHaveAttribute('data-signal', 'live')
+    await page.getByRole('button', { name: /^CSE\b/ }).click()
+    const score = page.locator(`a[href="/faculty/${id}"] .score-pill`)
+    await expect(score).toHaveAttribute('data-signal', 'low')
+    expect((await request.post(endpoint, { data: { teaching: 5 } })).ok()).toBeTruthy()
+    await expect(score).toHaveAttribute('data-signal', 'high', { timeout: 12000 })
+    await expect(score).toHaveText('5.0')
+    await expect(page.getByRole('button', { name: /^CSE\b/ })).toHaveAttribute('aria-pressed', 'true')
+  } finally {
+    await request.delete(endpoint)
+  }
+})
+
 test('opens a faculty result by keyboard and restores the directory filters', async ({ page }) => {
   await page.goto('/')
   const department = page.getByRole('button', { name: /^CSE\b/ })
@@ -17,7 +37,7 @@ test('opens a faculty result by keyboard and restores the directory filters', as
   await expect(page).toHaveURL(/\/faculty\/atul-gupta$/)
   await expect(page.getByRole('heading', { name: /Atul Gupta/, level: 1 })).toBeVisible()
   await expect(page.getByRole('region', { name: 'Overall review', exact: true })).toBeVisible()
-  await page.getByRole('link', { name: 'Saare profs', exact: true }).click()
+  await page.getByRole('link', { name: 'All faculty', exact: true }).click()
   await expect(search).toHaveValue('atlu gupta')
   await expect(department).toHaveAttribute('aria-pressed', 'true')
 })
@@ -27,14 +47,14 @@ test('shows a text-only review in My Reviews and anonymously to other visitors',
   const profilePath = '/faculty/amrita-bhattacharjee'
   await page.goto(profilePath)
   const discussion = page.getByRole('region', { name: 'Overall review', exact: true })
-  await discussion.getByRole('textbox', { name: 'Apna review likho' }).fill(comment)
-  await discussion.getByRole('button', { name: 'Review bhejo' }).click()
+  await discussion.getByRole('textbox', { name: 'Write your review' }).fill(comment)
+  await discussion.getByRole('button', { name: 'Submit review' }).click()
   const posted = discussion.getByRole('article').filter({ hasText: comment })
-  await expect(posted.getByText('Tumhara review', { exact: true })).toBeVisible()
+  await expect(posted.getByText('Your review', { exact: true })).toBeVisible()
   await expect(page.getByText('0 ratings', { exact: true })).toBeVisible()
 
-  await page.getByRole('link', { name: 'Saare profs', exact: true }).click()
-  await page.getByRole('navigation', { name: 'Main navigation' }).getByRole('link', { name: 'Mere reviews' }).click()
+  await page.getByRole('link', { name: 'All faculty', exact: true }).click()
+  await page.getByRole('navigation', { name: 'Main navigation' }).getByRole('link', { name: 'My reviews' }).click()
   await expect(page.getByRole('article').filter({ hasText: comment })).toBeVisible()
 
   const visitor = await browser.newContext({ baseURL })
@@ -43,9 +63,9 @@ test('shows a text-only review in My Reviews and anonymously to other visitors',
     await publicPage.goto(profilePath)
     const publicReview = publicPage.getByRole('article').filter({ hasText: comment })
     await expect(publicReview.getByText('Anonymous', { exact: true })).toBeVisible()
-    await expect(publicPage.getByRole('button', { name: /meri saari ratings aur comments hatao/ })).toHaveCount(0)
+    await expect(publicPage.getByRole('button', { name: /Delete all my ratings and comments/ })).toHaveCount(0)
     await publicPage.goto('/my-reviews')
-    await expect(publicPage.getByRole('heading', { name: 'Abhi tak koi review nahi' })).toBeVisible()
+    await expect(publicPage.getByRole('heading', { name: 'No reviews yet' })).toBeVisible()
   } finally {
     await visitor.close()
   }
@@ -57,15 +77,15 @@ test('validates a category rating and shows it on the leaderboard', async ({ pag
   const category = page.getByRole('group', { name: 'Review category' }).getByRole('button', { name: /Teaching clarity/ })
   const discussion = page.getByRole('region', { name: 'Teaching clarity', exact: true })
   await category.click()
-  await discussion.getByRole('textbox', { name: 'Teaching clarity par comment' }).fill(comment)
-  await discussion.getByRole('button', { name: 'Rating bhejo' }).click()
-  await expect(discussion.getByRole('alert')).toHaveText('Pehle 1 se 5 stars chuno.')
+  await discussion.getByRole('textbox', { name: 'Comment on Teaching clarity' }).fill(comment)
+  await discussion.getByRole('button', { name: 'Submit rating' }).click()
+  await expect(discussion.getByRole('alert')).toHaveText('Choose a rating from 1 to 5 stars.')
   await discussion.getByRole('button', { name: '5 out of 5', exact: true }).click()
-  await discussion.getByRole('button', { name: 'Rating bhejo' }).click()
+  await discussion.getByRole('button', { name: 'Submit rating' }).click()
   const review = discussion.getByRole('article').filter({ hasText: comment })
   await expect(review.getByText('5.0', { exact: true })).toBeVisible()
 
-  await page.getByRole('link', { name: 'Saare profs', exact: true }).click()
+  await page.getByRole('link', { name: 'All faculty', exact: true }).click()
   await page.getByRole('navigation', { name: 'Main navigation' }).getByRole('link', { name: 'Leaderboard' }).click()
   const rankedFaculty = page.getByRole('link', { name: /Ayan Seal/ })
   await expect(rankedFaculty.getByText('5.0', { exact: true })).toBeVisible()

@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 320" fill="none" stroke="#89dbf3">
+  <defs>
+    <pattern id="points" width="4" height="4" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.1" stroke="none" fill="#4be6ff"/>
+    </pattern>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M0 24V0H24" opacity=".18"/>
+      <path d="M0 0h2M0 0v2" opacity=".6"/>
+    </pattern>
+    <radialGradient id="rim">
+      <stop stop-color="#06151d" stop-opacity=".9"/>
+      <stop offset=".8" stop-color="#0b3449" stop-opacity=".7"/>
+      <stop offset="1" stop-color="#216885" stop-opacity=".9"/>
+    </radialGradient>
+    <clipPath id="sphere"><circle r="119"/></clipPath>
+    <g id="pin"><circle r="3.2" fill="#4be6ff"/><circle r="7.5" opacity=".6"/></g>
+    <path id="cross" d="M-5 0H5M0-5V5"/>
+  </defs>
+  <rect width="480" height="320" fill="url(#grid)" stroke="none"/>
+  <g transform="translate(240 158)">
+    <g stroke-width=".75">
+      <circle r="149" opacity=".26" stroke-dasharray="1 6"/>
+      <circle r="133" opacity=".6" stroke-dasharray="1 5.96" stroke-width="4"/>
+      <circle r="126" opacity=".4"/>
+      <circle r="119" fill="url(#rim)" stroke="#aaa"/>
+      <g transform="rotate(-16)" opacity=".52">
+        <ellipse rx="22" ry="119"/>
+        <ellipse rx="57" ry="119"/>
+        <ellipse rx="88" ry="119"/>
+        <ellipse rx="109" ry="119"/>
+        <path d="M-119 0Q0 30 119 0M-115-30Q0 1 115-30M-104-58Q0-29 104-58M-86-82Q0-61 86-82M-60-103Q0-89 60-103M-115 30Q0 57 115 30M-104 58Q0 81 104 58M-86 82Q0 100 86 82M-60 103Q0 113 60 103"/>
+      </g>
+      <g fill="url(#points)" stroke="none" clip-path="url(#sphere)" opacity=".88">
+        <path d="M-114-56-79-90-55-85-43-100-14-94-5-106 27-100 34-95 65-98 115-71 119-41 103-27 97-43 85-34 78-21 85-14 72-9 63 10 53 17 47 7 37 4 24 12 20 32 12 39 5 23-3 11-19 5-29 12-39 9-39-3-52-12-70-9-68-18-80-24-91-17-105-20-107-34-115-35Z"/>
+        <path d="M-117-15-98-7-78-8-62 8-52 25-39 28-48 46-62 56-65 75-86 99-107 79-127 53Z M-56-6-45-2-29 17-43 24Z M45 33 61 43 80 39 72 49 49 50ZM58 70 80 59 85 64 99 50 111 80 85 106 75 91 54 90Z M103-10l9-12-3 25-14 7Z M-45 72l8-14-3 18-7 4Z"/>
+      </g>
+      <ellipse rx="199" ry="52" transform="rotate(-23)" stroke="#94edff"/>
+      <ellipse rx="207" ry="80" transform="rotate(25)" stroke-dasharray="4 5" opacity=".68"/>
+      <path d="M-204-68H-98L-62-32M155-105H95L50-60M175 90H70L30 50" opacity=".8"/>
+      <use href="#pin" x="-62" y="-32"/><use href="#pin" x="50" y="-60"/><use href="#pin" x="30" y="50"/>
+      <use href="#cross" x="-208" y="78"/><use href="#cross" x="-105" y="-122"/>
+      <use href="#cross" x="207" y="-2"/><use href="#cross" x="2" y="145"/>
+    </g>
+  </g>
+</svg>

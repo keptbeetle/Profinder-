@@ -1,11 +1,11 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { Link, useLocation, useParams, useSearchParams } from 'react-router-dom'
 import { ArrowLeft, ArrowUpRight, BookOpen, ChevronDown, MessageCircle, Share2, Star, Trash2 } from 'lucide-react'
 import { api, facultyById, formatDate, departmentLabels } from './data.js'
 import { design } from './design.js'
 import { NightPortrait } from './NightPortrait.jsx'
 import { metrics } from '../shared/ratings.js'
-import { NotFound, Portrait } from './ui.jsx'
+import { NotFound, Portrait, ratingText, signal } from './ui.jsx'
 
 const levels = [1,2,3,4,5]
 function Stars({ value }) {
@@ -18,7 +18,7 @@ function Picker({ metric, value, onChange, compact }) {
   const [hover, setHover] = useState(0)
   return <div className={compact ? 'compact-picker' : 'picker'}>
     {compact && <span>{metric.label}</span>}
-    <div role="group" aria-label={metric.label} onMouseLeave={() => setHover(0)}>
+    <div role="group" data-signal={signal(hover || value)} aria-label={metric.label} onMouseLeave={() => setHover(0)}>
       {levels.map(n => <button type="button" aria-label={n + ' out of 5'} key={n} aria-pressed={value === n}
         onMouseEnter={() => setHover(n)} onClick={() => onChange(n)} className={n <= (hover || value) ? 'lit' : ''}>
         <Star fill="currentColor" size={compact ? 22 : 35} />
@@ -70,37 +70,37 @@ function Discussion({ person, endpoint, field, initial, mine, drafts, change, sa
     <h2 id="discussion-title">{field?.label || 'Overall review'}</h2>
     {!readOnly && <form onSubmit={submit}>
       <fieldset disabled={busy}>
-      <p className="question">{field?.prompt || 'Inki class ka overall experience kaisa tha?'}</p>
+      <p className="question">{field?.prompt || 'What was it like taking this class?'}</p>
       {field ? <Picker metric={field} value={value(field.id)} onChange={n => change(field.id,n)} /> :
         <details className="quick">
-          <summary>Stars do · 7 fields <ChevronDown size={16}/></summary>
-          <p>Jo experience kiya hai, bas usi ko rate karo.</p>
+          <summary>Rate 7 categories <ChevronDown size={16}/></summary>
+          <p>Only rate what you experienced.</p>
           {metrics.map(m => <Picker key={m.id} metric={m} compact value={value(m.id)} onChange={n => change(m.id,n)} />)}
         </details>}
       {!field && <label className="form-label">Course <span>(optional)</span>
-        <input value={value('course')} onChange={e => change('course',e.target.value)} maxLength={80} placeholder="Course code ya naam" />
+        <input value={value('course')} onChange={e => change('course',e.target.value)} maxLength={80} placeholder="Course code or name" />
       </label>}
-      <label className="form-label">{field ? field.label+' par comment' : 'Apna review likho'}
+      <label className="form-label">{field ? 'Comment on '+field.label : 'Write your review'}
         <textarea rows="3" maxLength={600} value={message} onChange={e => change(note,e.target.value)}
-          placeholder={field ? 'Koi example ya tip? (optional)' : 'Juniors ko kya batana chahoge?'} />
+          placeholder={field ? 'Share an example or tip (optional)' : 'What should future students know?'} />
       </label>
-      <div className="privacy"><small>Naam nahi dikhega. Personal details mat likhna.</small><small>{message.length}/600</small></div>
+      <div className="privacy"><small>Reviews are anonymous. Leave out personal details.</small><small>{message.length}/600</small></div>
       {error && <p className="form-error" role="alert">{error}</p>}
-      <button className="button button-primary save" disabled={busy}>{busy ? 'Saving…' : (field ? mine?.[field.id] : mine?.comment) ? 'Update karo' : field ? 'Rating bhejo' : 'Review bhejo'}</button>
+      <button className="button button-primary save" disabled={busy}>{busy ? 'Saving…' : (field ? mine?.[field.id] : mine?.comment) ? 'Save changes' : field ? 'Submit rating' : 'Submit review'}</button>
       </fieldset>
     </form>}
-    <h3 className="discussion-heading">Students kya kehte hain?</h3>
+    <h3 className="discussion-heading">Student comments</h3>
     {page?.reviews.map(review => <article className="response" key={review.id}>
-      <header><strong>{review.id === mine?.id ? 'Tumhara review' : 'Anonymous'}</strong>
-        {review.rating != null && <span className="score-pill"><Star size={14} fill="currentColor"/>{review.rating.toFixed(1)}</span>}
+      <header><strong>{review.id === mine?.id ? 'Your review' : 'Anonymous'}</strong>
+        {review.rating != null && <span className="score-pill" data-signal={signal(review.rating)}><Star size={14} fill="currentColor"/>{review.rating.toFixed(1)}</span>}
       </header>
       <p>{review.comment}</p>
       <small>{!field && review.course ? review.course+' · ' : ''}{formatDate(review.publishedAt)}</small>
     </article>)}
     {issue && <p role="alert">{issue}</p>}
-    {loading ? <p role="status">Comments aa rahe hain…</p> : page?.nextBefore ?
-      <button className="button button-outline" onClick={more}>Aur comments dekho</button> :
-      !page?.reviews.length && !issue && <p className="empty-comments">Abhi tak koi comment nahi. Pehla tum likho!</p>}
+    {loading ? <p role="status">Loading comments…</p> : page?.nextBefore ?
+      <button className="button button-outline" onClick={more}>Show more comments</button> :
+      !page?.reviews.length && !issue && <p className="empty-comments">No comments yet. Be the first to share.</p>}
   </>
 }
 
@@ -151,27 +151,28 @@ function ProfilePage({ person, refreshCommunity, notify }) {
     panel.current?.scrollIntoView({block:'start'})
   }
   const ready = !!(score || profile.readOnly)
-  useEffect(() => {
-    if (ready && (field || params.has('review'))) focusPanel()
-  }, [ready,field,params])
+  const reviewing = params.has('review')
+  useLayoutEffect(() => {
+    if (ready && (field || reviewing) && !panel.current?.contains(document.activeElement)) focusPanel()
+  }, [ready,field,reviewing])
 
   function select(metric) {
     setError('')
-    setParams(metric ? {field: metric.id} : {review:1}, {replace:true, state})
-    focusPanel()
+    if (metric?.id === field?.id && (field || reviewing)) focusPanel()
+    else setParams(metric ? {field: metric.id} : {review:1}, {replace:true, state})
   }
   async function share() {
     const url = location.origin+location.pathname+(field ? '?field='+field.id : '')
     try {
       if (navigator.share) await navigator.share({title: document.title, url})
-      else { await navigator.clipboard.writeText(url); notify('Link copy ho gaya!') }
+      else { await navigator.clipboard.writeText(url); notify('Link copied!') }
     } catch(err) { if(err.name !== 'AbortError') window.prompt('Profile link',url) }
   }
   async function save(patch) {
     if (busy) return
-    if (!patch && !window.confirm('Iss prof ke saare stars aur comments delete karein?')) return
-    if (patch && field && !patch[field.id]) return setError('Pehle 1 se 5 stars chuno.')
-    if (patch && !field && !patch.comment.trim() && !metrics.some(m => patch[m.id])) return setError('Review likho ya stars do.')
+    if (!patch && !window.confirm('Delete all your ratings and comments for this professor?')) return
+    if (patch && field && !patch[field.id]) return setError('Choose a rating from 1 to 5 stars.')
+    if (patch && !field && !patch.comment.trim() && !metrics.some(m => patch[m.id])) return setError('Write a review or give a star rating.')
     setBusy(true)
     setError('')
     try {
@@ -181,7 +182,7 @@ function ProfilePage({ person, refreshCommunity, notify }) {
       setProfile(old => ({...old,...result,mine: result.review ?? null}))
       setDrafts(old => patch ? Object.fromEntries(Object.entries(old).filter(([key]) => !(key in patch))) : {})
       setVersion(n => n+1)
-      notify(patch ? 'Save ho gaya. Shukriya!' : 'Review delete ho gaya.')
+      notify(patch ? 'Review saved. Thank you!' : 'Review deleted.')
       refreshCommunity(true)
     } catch(err) { setError(err.message) }
     finally {setBusy(false)}
@@ -189,7 +190,7 @@ function ProfilePage({ person, refreshCommunity, notify }) {
   return <main id="main" className="container master">
     <section className="sunset">
       <div className="profile-nav">
-        <Link to={state?.directoryPath || '/#directory'} className="button button-primary"><ArrowLeft size={17}/>Saare profs</Link>
+        <Link to={state?.directoryPath || '/#directory'} className="button button-primary"><ArrowLeft size={17}/>All faculty</Link>
         <button className="button peach" onClick={share}><Share2 size={17}/>Share</button>
       </div>
       <div className="identity">
@@ -198,19 +199,19 @@ function ProfilePage({ person, refreshCommunity, notify }) {
             {person.departments.map(id => <span className="tag" key={id}>{departmentLabels[id]}</span>)}</div>
           <h1>{person.name}</h1>
           <p>{[person.title,person.department].filter(Boolean).join(' · ')}</p>
-          <div className="overall"><strong>{score?.average?.toFixed(1) ?? '–'}</strong><Star fill="#ffca68" strokeWidth={1.4}/>
-            <div><b>{score?.count || 0} ratings</b><small>Overall · out of 5</small></div>
+          <div className="overall" data-signal={signal(score?.average)}><strong>{score?.average?.toFixed(1) ?? '–'}</strong><Star fill="#ffca68" strokeWidth={1.4}/>
+            <div><b>{ratingText(score?.count || 0)}</b><small>Overall · out of 5</small></div>
           </div>
-          {ready && !profile.readOnly && <button className="button peach" disabled={busy} onClick={() => select(null)}><MessageCircle size={17}/>Overall review likho</button>}
+          {ready && !profile.readOnly && <button className="button peach" disabled={busy} onClick={() => select(null)}><MessageCircle size={17}/>Write overall review</button>}
         </div>
         {design === 'midnight' ? <NightPortrait person={person} /> : <Portrait person={person} eager />}
       </div>
     </section>
-    {profile.error ? <p role="alert">{profile.error}</p> : !ready ? <p role="status">Ratings aa rahi hain…</p> :
+    {profile.error ? <p role="alert">{profile.error}</p> : !ready ? <p role="status">Loading ratings…</p> :
       <div className="board">
         <section className="breakdown">
-          <h2>Class ka kya scene hai?</h2>
-          <p>Field pe tap karo, stars do aur comments padho.</p>
+          <h2>Rating breakdown</h2>
+          <p>Select a category to rate it or read comments.</p>
           <div className="fields" role="group" aria-label="Review category">
             {[null,...metrics].map(metric => {
               const value = metric ? score?.metrics[metric.id] : score
@@ -218,24 +219,24 @@ function ProfilePage({ person, refreshCommunity, notify }) {
               return <button key={metric?.id || 'all'} aria-pressed={active} disabled={busy}
                 onClick={() => select(metric)}>
                 <span><strong>{metric?.label || 'Overall review'}</strong>
-                  <small><MessageCircle size={14}/> {value?.comments || 0} · {value?.count || 0} ratings</small>
+                  <small><MessageCircle size={14}/> {value?.comments || 0} · {ratingText(value?.count || 0)}</small>
                 </span>
-                <span><Stars value={value?.average}/><b>{value?.average?.toFixed(1) ?? '–'}</b></span>
+                <span data-signal={signal(value?.average)}><Stars value={value?.average}/><b>{value?.average?.toFixed(1) ?? '–'}</b></span>
               </button>
             })}
           </div>
-          <p className="formula">Overall mein har reviewer ka average ek baar count hota hai. Blank fields skip hote hain.</p>
+          <p className="formula">Each student’s average counts once. Unrated categories are skipped.</p>
         </section>
         <section className="profile-panel discussion" ref={panel} tabIndex="-1" aria-labelledby="discussion-title">
-          <button className="return-fields text-link" onClick={() => document.querySelector('.breakdown').scrollIntoView()}>↑ Saari ratings</button>
+          <button className="return-fields text-link" onClick={() => document.querySelector('.breakdown').scrollIntoView()}>↑ All ratings</button>
           <Discussion person={person} key={(field?.id || 'all')+version} endpoint={endpoint} field={field} initial={field ? null : profile}
             mine={mine} drafts={drafts} change={(key,value) => setDrafts(old => ({...old,[key]:value}))}
             save={save} busy={busy} error={error} readOnly={profile.readOnly}/>
-          {mine && <button className="button delete-button" disabled={busy} onClick={() => save(null)}><Trash2 size={15}/>Iss prof par meri saari ratings aur comments hatao</button>}
+          {mine && <button className="button delete-button" disabled={busy} onClick={() => save(null)}><Trash2 size={15}/>Delete all my ratings and comments for this professor</button>}
         </section>
       </div>}
     {person.profileUrl && <a className="button button-outline source" target="_blank" href={person.profileUrl} rel="noreferrer">Official profile <ArrowUpRight size={16}/></a>}
-    {person.sheetOnly && <p className="source">Naam aur branch timetable code sheet se hain.</p>}
+    {person.sheetOnly && <p className="source">Name and branch taken from the timetable code sheet.</p>}
     <OfficialDetails person={person} details={profile.details}/>
   </main>
 }

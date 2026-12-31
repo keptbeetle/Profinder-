@@ -59,6 +59,11 @@ export async function initializeReviews(query, executeSchema) {
 }
 
 export function makeReviewStore(query) {
+  async function rankings() {
+    const rows = await query('SELECT faculty_id, votes AS count, points / votes AS average FROM rating_totals WHERE votes > 0')
+    return Object.fromEntries(rows.map(({faculty_id, ...row}) => [faculty_id, row]))
+  }
+
   async function score(facultyId) {
     const [row] = await query(`SELECT count(rating) AS count, avg(rating) AS average, count(nullif(comment,'')) AS comments,
       ${metricFields} FROM faculty_reviews WHERE faculty_id = ?`, [facultyId])
@@ -82,13 +87,13 @@ export function makeReviewStore(query) {
   }
 
   return {
-    score, page,
+    score, page, rankings,
     async community() {
-      const [scores, recent] = await Promise.all([
-        query('SELECT faculty_id, votes AS count, points / votes AS average FROM rating_totals WHERE votes > 0'),
+      const [stats, recent] = await Promise.all([
+        rankings(),
         query(`SELECT ${reviewWithFaculty} FROM faculty_reviews ORDER BY published_at DESC, id DESC LIMIT 6`),
       ])
-      return { stats: Object.fromEntries(scores.map(({faculty_id, ...row}) => [faculty_id, row])), recent }
+      return { stats, recent }
     },
     ownReviews: visitorId => query(`SELECT ${reviewWithFaculty} FROM faculty_reviews
       WHERE visitor_id = ? ORDER BY published_at DESC, id DESC`, [visitorId]),

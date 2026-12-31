@@ -43,6 +43,14 @@ export function createApp(store, { publicHttps = false } = {}) {
     res.json(community)
   })
 
+  app.get('/api/rankings', async (_req, res) => {
+    if (!store) return res.json({ stats: {}, readOnly: true })
+    const stats = await store.rankings()
+    // Share one short-lived snapshot across viewers. No cookies or review text.
+    if (publicHttps) res.set('Vercel-CDN-Cache-Control', 'public, s-maxage=2')
+    res.json({ stats })
+  })
+
   app.get('/api/my-reviews', async (req, res) => {
     res.json(store ? await store.ownReviews(visitor(req, res)) : [])
   })
